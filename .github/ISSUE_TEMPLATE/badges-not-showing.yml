@@ -1,0 +1,26 @@
+name: Badges not showing
+description: No badges appear on LinkedIn at all, or only on some pages
+labels: [linkedin-layout]
+body:
+  - type: markdown
+    attributes:
+      value: First check that a country with a sponsor list is selected in the popup (UK, NL, US, CA, IE, DK or NZ). Countries without a list never show green badges.
+  - type: input
+    id: page
+    attributes:
+      label: Which LinkedIn page
+      description: e.g. job search results, a single job page, a company's jobs tab
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version (from chrome://extensions)
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: HTML around the company name (optional, very helpful)
+      description: Right-click the company name on a job card, choose Inspect, then right-click the highlighted element and choose Copy, then Copy outerHTML. Remove anything personal before pasting.
+      render: html

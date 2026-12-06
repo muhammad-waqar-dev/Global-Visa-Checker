@@ -1,0 +1,37 @@
+{
+  "_comment": "LinkedIn brand name -> exact legal name as it appears on that country's register. Aliases whose target is not in the current dataset are ignored, so a stale entry never produces a false badge.",
+  "nl": {
+    "ING": "ING Bank N.V.",
+    "ABN AMRO": "ABN AMRO Bank N.V.",
+    "Rabobank": "Coöperatieve Rabobank U.A.",
+    "de Volksbank": "ASN Bank N.V.",
+    "Ahold Delhaize": "Ahold Delhaize GSO B.V.",
+    "ASML": "ASML Netherlands B.V.",
+    "Adyen": "Adyen N.V.",
+    "Booking.com": "Booking.com B.V.",
+    "Philips": "Philips Electronics Nederland B.V."
+  },
+  "uk": {
+    "Amazon": "Amazon UK Services Ltd",
+    "Deloitte": "Deloitte LLP",
+    "BBC": "BBC"
+  },
+  "ca": {
+    "Amazon": "Amazon Development Centre Canada ULC",
+    "Amazon Web Services (AWS)": "Amazon Web Services Canada, Inc."
+  },
+  "us": {
+    "Amazon": "AMAZON COM SERVICES LLC",
+    "Amazon Web Services (AWS)": "AMAZON WEB SERVICES INC",
+    "Meta": "META PLATFORMS INC"
+  },
+  "ie": {
+    "Meta": "Meta Platforms Ireland Limited",
+    "Google": "Google Ireland Limited",
+    "Microsoft": "Microsoft Ireland Operations Limited",
+    "Intel Corporation": "Intel Ireland Limited"
+  },
+  "dk": {
+    "Maersk": "Maersk Logistics & Services Denmark A/S"
+  }
+}

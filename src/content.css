@@ -1,0 +1,49 @@
+.gvc-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 2px 6px;
+  vertical-align: middle;
+}
+
+.gvc-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.gvc-confirmed {
+  color: #1d6b35;
+  background: #e7f5ec;
+  border-color: #9fd3b0;
+}
+
+.gvc-possible {
+  color: #7a5200;
+  background: #fff6e0;
+  border-color: #f0cf7e;
+  border-style: dashed;
+}
+
+/* Country-level info (no public register): neutral, so it never reads as a company endorsement. */
+.gvc-info {
+  color: #2f4b6e;
+  background: #eef3f9;
+  border-color: #c3d2e4;
+  font-weight: 500;
+}
+
+.gvc-dim {
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+
+.gvc-dim:hover {
+  opacity: 1;
+}

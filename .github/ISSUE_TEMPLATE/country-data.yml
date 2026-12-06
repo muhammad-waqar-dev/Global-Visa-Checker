@@ -1,0 +1,32 @@
+name: Country info or new sponsor list
+description: Wrong visa-route text, a broken official link, or a government that now publishes a sponsor list
+labels: [country-data]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options:
+        - Visa-route text is wrong or outdated
+        - Official link is broken
+        - Jobs in this country are detected as the wrong country
+        - The government publishes a list of sponsoring employers
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source (government website)
+      description: Please link the government page, not a law firm or blog.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details

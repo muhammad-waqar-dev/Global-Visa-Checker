@@ -1,0 +1,4010 @@
+{
+ "regions": {
+  "EU": "European Union",
+  "EUROPE": "Rest of Europe",
+  "GCC": "Gulf (GCC)",
+  "MENA": "Middle East & North Africa",
+  "AFRICA": "Sub-Saharan Africa",
+  "ASIA": "Asia",
+  "AMERICAS": "Americas",
+  "OCEANIA": "Oceania"
+ },
+ "excluded": [
+  "pakistan",
+  "india",
+  "israel",
+  "afghanistan"
+ ],
+ "countries": [
+  {
+   "id": "al",
+   "iso": "al",
+   "name": "Albania",
+   "flag": "🇦🇱",
+   "region": "EUROPE",
+   "countryNames": [
+    "albania",
+    "shqiperia"
+   ],
+   "cities": [
+    "tirana"
+   ],
+   "regionCodes": [],
+   "visa": "Unique permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "dz",
+   "iso": "dz",
+   "name": "Algeria",
+   "flag": "🇩🇿",
+   "region": "MENA",
+   "countryNames": [
+    "algeria",
+    "algerie"
+   ],
+   "cities": [
+    "algiers",
+    "oran",
+    "constantine"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ad",
+   "iso": "ad",
+   "name": "Andorra",
+   "flag": "🇦🇩",
+   "region": "EUROPE",
+   "countryNames": [
+    "andorra"
+   ],
+   "cities": [
+    "andorra la vella"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ao",
+   "iso": "ao",
+   "name": "Angola",
+   "flag": "🇦🇴",
+   "region": "AFRICA",
+   "countryNames": [
+    "angola"
+   ],
+   "cities": [
+    "luanda"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ag",
+   "iso": "ag",
+   "name": "Antigua and Barbuda",
+   "flag": "🇦🇬",
+   "region": "AMERICAS",
+   "countryNames": [
+    "antigua and barbuda",
+    "antigua"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ar",
+   "iso": "ar",
+   "name": "Argentina",
+   "flag": "🇦🇷",
+   "region": "AMERICAS",
+   "countryNames": [
+    "argentina"
+   ],
+   "cities": [
+    "buenos aires",
+    "rosario",
+    "mendoza"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "am",
+   "iso": "am",
+   "name": "Armenia",
+   "flag": "🇦🇲",
+   "region": "EUROPE",
+   "countryNames": [
+    "armenia"
+   ],
+   "cities": [
+    "yerevan"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "au",
+   "iso": "au",
+   "name": "Australia",
+   "flag": "🇦🇺",
+   "region": "OCEANIA",
+   "countryNames": [
+    "australia"
+   ],
+   "cities": [
+    "sydney",
+    "melbourne",
+    "brisbane",
+    "adelaide",
+    "canberra",
+    "gold coast",
+    "new south wales",
+    "queensland"
+   ],
+   "regionCodes": [],
+   "visa": "Skills in Demand visa (482)",
+   "infoUrl": "https://immi.homeaffairs.gov.au/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "at",
+   "iso": "at",
+   "name": "Austria",
+   "flag": "🇦🇹",
+   "region": "EU",
+   "countryNames": [
+    "austria",
+    "osterreich"
+   ],
+   "cities": [
+    "vienna",
+    "wien",
+    "graz",
+    "linz",
+    "salzburg",
+    "innsbruck"
+   ],
+   "regionCodes": [],
+   "visa": "Red-White-Red Card",
+   "infoUrl": "https://www.migration.gv.at/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "az",
+   "iso": "az",
+   "name": "Azerbaijan",
+   "flag": "🇦🇿",
+   "region": "EUROPE",
+   "countryNames": [
+    "azerbaijan"
+   ],
+   "cities": [
+    "baku"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bs",
+   "iso": "bs",
+   "name": "Bahamas",
+   "flag": "🇧🇸",
+   "region": "AMERICAS",
+   "countryNames": [
+    "bahamas",
+    "the bahamas"
+   ],
+   "cities": [
+    "nassau"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bh",
+   "iso": "bh",
+   "name": "Bahrain",
+   "flag": "🇧🇭",
+   "region": "GCC",
+   "countryNames": [
+    "bahrain"
+   ],
+   "cities": [
+    "manama",
+    "muharraq"
+   ],
+   "regionCodes": [],
+   "visa": "Employer-sponsored work permit",
+   "infoUrl": "https://www.lmra.gov.bh/",
+   "type": "info",
+   "gulf": true
+  },
+  {
+   "id": "bd",
+   "iso": "bd",
+   "name": "Bangladesh",
+   "flag": "🇧🇩",
+   "region": "ASIA",
+   "countryNames": [
+    "bangladesh"
+   ],
+   "cities": [
+    "dhaka",
+    "chittagong",
+    "chattogram"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bb",
+   "iso": "bb",
+   "name": "Barbados",
+   "flag": "🇧🇧",
+   "region": "AMERICAS",
+   "countryNames": [
+    "barbados"
+   ],
+   "cities": [
+    "bridgetown"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "by",
+   "iso": "by",
+   "name": "Belarus",
+   "flag": "🇧🇾",
+   "region": "EUROPE",
+   "countryNames": [
+    "belarus"
+   ],
+   "cities": [
+    "minsk"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "be",
+   "iso": "be",
+   "name": "Belgium",
+   "flag": "🇧🇪",
+   "region": "EU",
+   "countryNames": [
+    "belgium",
+    "belgie",
+    "belgique"
+   ],
+   "cities": [
+    "brussels",
+    "bruxelles",
+    "antwerp",
+    "antwerpen",
+    "ghent",
+    "gent",
+    "leuven",
+    "liege"
+   ],
+   "regionCodes": [],
+   "visa": "Single permit / EU Blue Card",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bz",
+   "iso": "bz",
+   "name": "Belize",
+   "flag": "🇧🇿",
+   "region": "AMERICAS",
+   "countryNames": [
+    "belize"
+   ],
+   "cities": [
+    "belmopan"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bj",
+   "iso": "bj",
+   "name": "Benin",
+   "flag": "🇧🇯",
+   "region": "AFRICA",
+   "countryNames": [
+    "benin"
+   ],
+   "cities": [
+    "cotonou",
+    "porto-novo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bt",
+   "iso": "bt",
+   "name": "Bhutan",
+   "flag": "🇧🇹",
+   "region": "ASIA",
+   "countryNames": [
+    "bhutan"
+   ],
+   "cities": [
+    "thimphu"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bo",
+   "iso": "bo",
+   "name": "Bolivia",
+   "flag": "🇧🇴",
+   "region": "AMERICAS",
+   "countryNames": [
+    "bolivia"
+   ],
+   "cities": [
+    "la paz",
+    "santa cruz de la sierra",
+    "cochabamba"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ba",
+   "iso": "ba",
+   "name": "Bosnia and Herzegovina",
+   "flag": "🇧🇦",
+   "region": "EUROPE",
+   "countryNames": [
+    "bosnia and herzegovina",
+    "bosnia"
+   ],
+   "cities": [
+    "sarajevo",
+    "banja luka"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bw",
+   "iso": "bw",
+   "name": "Botswana",
+   "flag": "🇧🇼",
+   "region": "AFRICA",
+   "countryNames": [
+    "botswana"
+   ],
+   "cities": [
+    "gaborone"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "br",
+   "iso": "br",
+   "name": "Brazil",
+   "flag": "🇧🇷",
+   "region": "AMERICAS",
+   "countryNames": [
+    "brazil",
+    "brasil"
+   ],
+   "cities": [
+    "sao paulo",
+    "rio de janeiro",
+    "brasilia",
+    "belo horizonte",
+    "curitiba",
+    "porto alegre",
+    "recife",
+    "florianopolis"
+   ],
+   "regionCodes": [],
+   "visa": "Temporary work visa (VITEM V)",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bn",
+   "iso": "bn",
+   "name": "Brunei",
+   "flag": "🇧🇳",
+   "region": "ASIA",
+   "countryNames": [
+    "brunei",
+    "brunei darussalam"
+   ],
+   "cities": [
+    "bandar seri begawan"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bg",
+   "iso": "bg",
+   "name": "Bulgaria",
+   "flag": "🇧🇬",
+   "region": "EU",
+   "countryNames": [
+    "bulgaria"
+   ],
+   "cities": [
+    "sofia",
+    "plovdiv",
+    "varna"
+   ],
+   "regionCodes": [],
+   "visa": "EU Blue Card / work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bf",
+   "iso": "bf",
+   "name": "Burkina Faso",
+   "flag": "🇧🇫",
+   "region": "AFRICA",
+   "countryNames": [
+    "burkina faso"
+   ],
+   "cities": [
+    "ouagadougou"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "bi",
+   "iso": "bi",
+   "name": "Burundi",
+   "flag": "🇧🇮",
+   "region": "AFRICA",
+   "countryNames": [
+    "burundi"
+   ],
+   "cities": [
+    "bujumbura",
+    "gitega"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cv",
+   "iso": "cv",
+   "name": "Cabo Verde",
+   "flag": "🇨🇻",
+   "region": "AFRICA",
+   "countryNames": [
+    "cabo verde",
+    "cape verde"
+   ],
+   "cities": [
+    "praia"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "kh",
+   "iso": "kh",
+   "name": "Cambodia",
+   "flag": "🇰🇭",
+   "region": "ASIA",
+   "countryNames": [
+    "cambodia"
+   ],
+   "cities": [
+    "phnom penh",
+    "siem reap"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cm",
+   "iso": "cm",
+   "name": "Cameroon",
+   "flag": "🇨🇲",
+   "region": "AFRICA",
+   "countryNames": [
+    "cameroon",
+    "cameroun"
+   ],
+   "cities": [
+    "douala",
+    "yaounde"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ca",
+   "iso": "ca",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "region": "AMERICAS",
+   "countryNames": [
+    "canada"
+   ],
+   "cities": [
+    "ontario",
+    "quebec",
+    "british columbia",
+    "alberta",
+    "manitoba",
+    "saskatchewan",
+    "nova scotia",
+    "new brunswick",
+    "newfoundland",
+    "prince edward island",
+    "toronto",
+    "vancouver",
+    "montreal",
+    "calgary",
+    "ottawa",
+    "edmonton",
+    "winnipeg",
+    "mississauga",
+    "brampton",
+    "kitchener",
+    "halifax",
+    "burnaby",
+    "markham"
+   ],
+   "regionCodes": [
+    "AB",
+    "BC",
+    "MB",
+    "NB",
+    "NS",
+    "NT",
+    "NU",
+    "ON",
+    "PE",
+    "QC",
+    "SK",
+    "YT"
+   ],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "register",
+   "badge": "LMIA-approved employer",
+   "possibleBadge": "Possible LMIA employer",
+   "authority": "Employment and Social Development Canada (TFWP)",
+   "meaning": "Received at least one positive Labour Market Impact Assessment in the last four published quarters. This is not a standing accreditation.",
+   "registerUrl": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97"
+  },
+  {
+   "id": "cf",
+   "iso": "cf",
+   "name": "Central African Republic",
+   "flag": "🇨🇫",
+   "region": "AFRICA",
+   "countryNames": [
+    "central african republic"
+   ],
+   "cities": [
+    "bangui"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "td",
+   "iso": "td",
+   "name": "Chad",
+   "flag": "🇹🇩",
+   "region": "AFRICA",
+   "countryNames": [
+    "chad",
+    "tchad"
+   ],
+   "cities": [
+    "ndjamena"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cl",
+   "iso": "cl",
+   "name": "Chile",
+   "flag": "🇨🇱",
+   "region": "AMERICAS",
+   "countryNames": [
+    "chile"
+   ],
+   "cities": [
+    "valparaiso",
+    "vina del mar"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cn",
+   "iso": "cn",
+   "name": "China",
+   "flag": "🇨🇳",
+   "region": "ASIA",
+   "countryNames": [
+    "china",
+    "people's republic of china",
+    "prc"
+   ],
+   "cities": [
+    "beijing",
+    "shanghai",
+    "shenzhen",
+    "guangzhou",
+    "hangzhou",
+    "chengdu",
+    "suzhou",
+    "nanjing",
+    "wuhan",
+    "xian"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit + Z visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "co",
+   "iso": "co",
+   "name": "Colombia",
+   "flag": "🇨🇴",
+   "region": "AMERICAS",
+   "countryNames": [
+    "colombia"
+   ],
+   "cities": [
+    "bogota",
+    "medellin",
+    "cali",
+    "barranquilla",
+    "cartagena"
+   ],
+   "regionCodes": [],
+   "visa": "Migrant (M) work visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "km",
+   "iso": "km",
+   "name": "Comoros",
+   "flag": "🇰🇲",
+   "region": "AFRICA",
+   "countryNames": [
+    "comoros"
+   ],
+   "cities": [
+    "moroni"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cr",
+   "iso": "cr",
+   "name": "Costa Rica",
+   "flag": "🇨🇷",
+   "region": "AMERICAS",
+   "countryNames": [
+    "costa rica"
+   ],
+   "cities": [
+    "heredia",
+    "alajuela",
+    "escazu"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ci",
+   "iso": "ci",
+   "name": "Cote d'Ivoire",
+   "flag": "🇨🇮",
+   "region": "AFRICA",
+   "countryNames": [
+    "cote d'ivoire",
+    "ivory coast",
+    "cote divoire"
+   ],
+   "cities": [
+    "abidjan",
+    "yamoussoukro"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "hr",
+   "iso": "hr",
+   "name": "Croatia",
+   "flag": "🇭🇷",
+   "region": "EU",
+   "countryNames": [
+    "croatia",
+    "hrvatska"
+   ],
+   "cities": [
+    "zagreb",
+    "split",
+    "rijeka"
+   ],
+   "regionCodes": [],
+   "visa": "Work and stay permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cu",
+   "iso": "cu",
+   "name": "Cuba",
+   "flag": "🇨🇺",
+   "region": "AMERICAS",
+   "countryNames": [
+    "cuba"
+   ],
+   "cities": [
+    "havana",
+    "la habana"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cy",
+   "iso": "cy",
+   "name": "Cyprus",
+   "flag": "🇨🇾",
+   "region": "EU",
+   "countryNames": [
+    "cyprus"
+   ],
+   "cities": [
+    "nicosia",
+    "limassol",
+    "larnaca",
+    "paphos"
+   ],
+   "regionCodes": [],
+   "visa": "Employment permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cz",
+   "iso": "cz",
+   "name": "Czechia",
+   "flag": "🇨🇿",
+   "region": "EU",
+   "countryNames": [
+    "czechia",
+    "czech republic"
+   ],
+   "cities": [
+    "prague",
+    "praha",
+    "brno",
+    "ostrava"
+   ],
+   "regionCodes": [],
+   "visa": "Employee Card / EU Blue Card",
+   "infoUrl": "https://ipc.gov.cz/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "cd",
+   "iso": "cd",
+   "name": "Democratic Republic of the Congo",
+   "flag": "🇨🇩",
+   "region": "AFRICA",
+   "countryNames": [
+    "democratic republic of the congo",
+    "dr congo",
+    "drc",
+    "congo kinshasa"
+   ],
+   "cities": [
+    "kinshasa",
+    "lubumbashi"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "dk",
+   "iso": "dk",
+   "name": "Denmark",
+   "flag": "🇩🇰",
+   "region": "EU",
+   "countryNames": [
+    "denmark",
+    "danmark"
+   ],
+   "cities": [
+    "copenhagen",
+    "kobenhavn",
+    "aarhus",
+    "odense",
+    "aalborg"
+   ],
+   "regionCodes": [],
+   "visa": "Pay Limit / Fast-track scheme",
+   "infoUrl": "https://www.nyidanmark.dk/en-GB",
+   "type": "register",
+   "badge": "SIRI Fast-track certified",
+   "possibleBadge": "Possibly SIRI certified",
+   "authority": "SIRI (Danish Agency for International Recruitment and Integration)",
+   "meaning": "Certified for the Fast-track scheme, which speeds up work permits. Companies that are not certified can still hire through the Pay Limit or Positive List schemes.",
+   "registerUrl": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies"
+  },
+  {
+   "id": "dj",
+   "iso": "dj",
+   "name": "Djibouti",
+   "flag": "🇩🇯",
+   "region": "AFRICA",
+   "countryNames": [
+    "djibouti"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "dm",
+   "iso": "dm",
+   "name": "Dominica",
+   "flag": "🇩🇲",
+   "region": "AMERICAS",
+   "countryNames": [
+    "dominica"
+   ],
+   "cities": [
+    "roseau"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "do",
+   "iso": "do",
+   "name": "Dominican Republic",
+   "flag": "🇩🇴",
+   "region": "AMERICAS",
+   "countryNames": [
+    "dominican republic"
+   ],
+   "cities": [
+    "santo domingo",
+    "punta cana"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ec",
+   "iso": "ec",
+   "name": "Ecuador",
+   "flag": "🇪🇨",
+   "region": "AMERICAS",
+   "countryNames": [
+    "ecuador"
+   ],
+   "cities": [
+    "quito",
+    "guayaquil",
+    "cuenca"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "eg",
+   "iso": "eg",
+   "name": "Egypt",
+   "flag": "🇪🇬",
+   "region": "MENA",
+   "countryNames": [
+    "egypt"
+   ],
+   "cities": [
+    "cairo",
+    "alexandria",
+    "giza",
+    "new cairo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sv",
+   "iso": "sv",
+   "name": "El Salvador",
+   "flag": "🇸🇻",
+   "region": "AMERICAS",
+   "countryNames": [
+    "el salvador"
+   ],
+   "cities": [
+    "san salvador"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gq",
+   "iso": "gq",
+   "name": "Equatorial Guinea",
+   "flag": "🇬🇶",
+   "region": "AFRICA",
+   "countryNames": [
+    "equatorial guinea"
+   ],
+   "cities": [
+    "malabo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "er",
+   "iso": "er",
+   "name": "Eritrea",
+   "flag": "🇪🇷",
+   "region": "AFRICA",
+   "countryNames": [
+    "eritrea"
+   ],
+   "cities": [
+    "asmara"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ee",
+   "iso": "ee",
+   "name": "Estonia",
+   "flag": "🇪🇪",
+   "region": "EU",
+   "countryNames": [
+    "estonia",
+    "eesti"
+   ],
+   "cities": [
+    "tallinn",
+    "tartu"
+   ],
+   "regionCodes": [],
+   "visa": "Residence permit for work",
+   "infoUrl": "https://www.workinestonia.com/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sz",
+   "iso": "sz",
+   "name": "Eswatini",
+   "flag": "🇸🇿",
+   "region": "AFRICA",
+   "countryNames": [
+    "eswatini",
+    "swaziland"
+   ],
+   "cities": [
+    "mbabane"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "et",
+   "iso": "et",
+   "name": "Ethiopia",
+   "flag": "🇪🇹",
+   "region": "AFRICA",
+   "countryNames": [
+    "ethiopia"
+   ],
+   "cities": [
+    "addis ababa"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "fj",
+   "iso": "fj",
+   "name": "Fiji",
+   "flag": "🇫🇯",
+   "region": "OCEANIA",
+   "countryNames": [
+    "fiji"
+   ],
+   "cities": [
+    "suva",
+    "nadi"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "fi",
+   "iso": "fi",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "region": "EU",
+   "countryNames": [
+    "finland",
+    "suomi"
+   ],
+   "cities": [
+    "helsinki",
+    "espoo",
+    "tampere",
+    "vantaa",
+    "oulu",
+    "turku"
+   ],
+   "regionCodes": [],
+   "visa": "Specialist / employee permit",
+   "infoUrl": "https://migri.fi/en/home",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "fr",
+   "iso": "fr",
+   "name": "France",
+   "flag": "🇫🇷",
+   "region": "EU",
+   "countryNames": [
+    "france"
+   ],
+   "cities": [
+    "lyon",
+    "marseille",
+    "toulouse",
+    "bordeaux",
+    "lille",
+    "nantes",
+    "strasbourg",
+    "montpellier",
+    "sophia antipolis"
+   ],
+   "regionCodes": [],
+   "visa": "Talent Passport / work permit",
+   "infoUrl": "https://france-visas.gouv.fr/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ga",
+   "iso": "ga",
+   "name": "Gabon",
+   "flag": "🇬🇦",
+   "region": "AFRICA",
+   "countryNames": [
+    "gabon"
+   ],
+   "cities": [
+    "libreville"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gm",
+   "iso": "gm",
+   "name": "Gambia",
+   "flag": "🇬🇲",
+   "region": "AFRICA",
+   "countryNames": [
+    "gambia",
+    "the gambia"
+   ],
+   "cities": [
+    "banjul"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ge",
+   "iso": "ge",
+   "name": "Georgia",
+   "flag": "🇬🇪",
+   "region": "EUROPE",
+   "countryNames": [
+    "georgia",
+    "sakartvelo"
+   ],
+   "cities": [
+    "tbilisi",
+    "batumi"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "de",
+   "iso": "de",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "region": "EU",
+   "countryNames": [
+    "germany",
+    "deutschland"
+   ],
+   "cities": [
+    "berlin",
+    "munich",
+    "munchen",
+    "hamburg",
+    "frankfurt",
+    "cologne",
+    "koln",
+    "stuttgart",
+    "dusseldorf",
+    "leipzig",
+    "dresden",
+    "nuremberg",
+    "nurnberg",
+    "bonn",
+    "mannheim",
+    "karlsruhe",
+    "hannover"
+   ],
+   "regionCodes": [],
+   "visa": "EU Blue Card / skilled worker",
+   "infoUrl": "https://www.make-it-in-germany.com/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gh",
+   "iso": "gh",
+   "name": "Ghana",
+   "flag": "🇬🇭",
+   "region": "AFRICA",
+   "countryNames": [
+    "ghana"
+   ],
+   "cities": [
+    "accra",
+    "kumasi",
+    "tema"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gr",
+   "iso": "gr",
+   "name": "Greece",
+   "flag": "🇬🇷",
+   "region": "EU",
+   "countryNames": [
+    "greece",
+    "hellas"
+   ],
+   "cities": [
+    "thessaloniki",
+    "piraeus"
+   ],
+   "regionCodes": [],
+   "visa": "EU Blue Card / work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gd",
+   "iso": "gd",
+   "name": "Grenada",
+   "flag": "🇬🇩",
+   "region": "AMERICAS",
+   "countryNames": [
+    "grenada"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gt",
+   "iso": "gt",
+   "name": "Guatemala",
+   "flag": "🇬🇹",
+   "region": "AMERICAS",
+   "countryNames": [
+    "guatemala"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gn",
+   "iso": "gn",
+   "name": "Guinea",
+   "flag": "🇬🇳",
+   "region": "AFRICA",
+   "countryNames": [
+    "guinea"
+   ],
+   "cities": [
+    "conakry"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gw",
+   "iso": "gw",
+   "name": "Guinea-Bissau",
+   "flag": "🇬🇼",
+   "region": "AFRICA",
+   "countryNames": [
+    "guinea-bissau",
+    "guinea bissau"
+   ],
+   "cities": [
+    "bissau"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "gy",
+   "iso": "gy",
+   "name": "Guyana",
+   "flag": "🇬🇾",
+   "region": "AMERICAS",
+   "countryNames": [
+    "guyana"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ht",
+   "iso": "ht",
+   "name": "Haiti",
+   "flag": "🇭🇹",
+   "region": "AMERICAS",
+   "countryNames": [
+    "haiti"
+   ],
+   "cities": [
+    "port-au-prince"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "hn",
+   "iso": "hn",
+   "name": "Honduras",
+   "flag": "🇭🇳",
+   "region": "AMERICAS",
+   "countryNames": [
+    "honduras"
+   ],
+   "cities": [
+    "tegucigalpa",
+    "san pedro sula"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "hk",
+   "iso": "hk",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "region": "ASIA",
+   "countryNames": [
+    "hong kong",
+    "hong kong sar"
+   ],
+   "cities": [
+    "kowloon"
+   ],
+   "regionCodes": [],
+   "visa": "General Employment Policy visa",
+   "infoUrl": "https://www.immd.gov.hk/eng/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "hu",
+   "iso": "hu",
+   "name": "Hungary",
+   "flag": "🇭🇺",
+   "region": "EU",
+   "countryNames": [
+    "hungary",
+    "magyarorszag"
+   ],
+   "cities": [
+    "budapest",
+    "debrecen",
+    "szeged"
+   ],
+   "regionCodes": [],
+   "visa": "Single permit / EU Blue Card",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "is",
+   "iso": "is",
+   "name": "Iceland",
+   "flag": "🇮🇸",
+   "region": "EUROPE",
+   "countryNames": [
+    "iceland"
+   ],
+   "cities": [
+    "reykjavik"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit for experts",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "id",
+   "iso": "id",
+   "name": "Indonesia",
+   "flag": "🇮🇩",
+   "region": "ASIA",
+   "countryNames": [
+    "indonesia"
+   ],
+   "cities": [
+    "jakarta",
+    "surabaya",
+    "bandung",
+    "bali",
+    "denpasar",
+    "tangerang"
+   ],
+   "regionCodes": [],
+   "visa": "Work KITAS",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ir",
+   "iso": "ir",
+   "name": "Iran",
+   "flag": "🇮🇷",
+   "region": "MENA",
+   "countryNames": [
+    "iran"
+   ],
+   "cities": [
+    "tehran",
+    "isfahan",
+    "shiraz",
+    "mashhad",
+    "tabriz"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "iq",
+   "iso": "iq",
+   "name": "Iraq",
+   "flag": "🇮🇶",
+   "region": "MENA",
+   "countryNames": [
+    "iraq"
+   ],
+   "cities": [
+    "baghdad",
+    "erbil",
+    "basra",
+    "sulaymaniyah"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ie",
+   "iso": "ie",
+   "name": "Ireland",
+   "flag": "🇮🇪",
+   "region": "EU",
+   "countryNames": [
+    "ireland",
+    "eire"
+   ],
+   "cities": [
+    "cork",
+    "galway",
+    "limerick"
+   ],
+   "regionCodes": [],
+   "visa": "Critical Skills Employment Permit",
+   "infoUrl": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/",
+   "type": "register",
+   "badge": "Recent Irish permit employer",
+   "possibleBadge": "Possible Irish permit employer",
+   "authority": "Department of Enterprise (DETE)",
+   "meaning": "Was issued at least one Irish employment permit for a worker this year or last year. Ireland has no sponsor licence register.",
+   "registerUrl": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/"
+  },
+  {
+   "id": "it",
+   "iso": "it",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "region": "EU",
+   "countryNames": [
+    "italy",
+    "italia"
+   ],
+   "cities": [
+    "milan",
+    "milano",
+    "turin",
+    "torino",
+    "bologna",
+    "florence",
+    "firenze",
+    "naples",
+    "napoli"
+   ],
+   "regionCodes": [],
+   "visa": "Work visa / EU Blue Card",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "jm",
+   "iso": "jm",
+   "name": "Jamaica",
+   "flag": "🇯🇲",
+   "region": "AMERICAS",
+   "countryNames": [
+    "jamaica"
+   ],
+   "cities": [
+    "montego bay"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "jp",
+   "iso": "jp",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "region": "ASIA",
+   "countryNames": [
+    "japan"
+   ],
+   "cities": [
+    "tokyo",
+    "osaka",
+    "yokohama",
+    "nagoya",
+    "kyoto",
+    "fukuoka",
+    "kobe",
+    "sapporo"
+   ],
+   "regionCodes": [],
+   "visa": "Engineer / Specialist visa",
+   "infoUrl": "https://www.isa.go.jp/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "jo",
+   "iso": "jo",
+   "name": "Jordan",
+   "flag": "🇯🇴",
+   "region": "MENA",
+   "countryNames": [
+    "jordan"
+   ],
+   "cities": [
+    "amman",
+    "irbid",
+    "aqaba"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "kz",
+   "iso": "kz",
+   "name": "Kazakhstan",
+   "flag": "🇰🇿",
+   "region": "ASIA",
+   "countryNames": [
+    "kazakhstan"
+   ],
+   "cities": [
+    "almaty",
+    "astana"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ke",
+   "iso": "ke",
+   "name": "Kenya",
+   "flag": "🇰🇪",
+   "region": "AFRICA",
+   "countryNames": [
+    "kenya"
+   ],
+   "cities": [
+    "nairobi",
+    "mombasa",
+    "kisumu"
+   ],
+   "regionCodes": [],
+   "visa": "Class D work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ki",
+   "iso": "ki",
+   "name": "Kiribati",
+   "flag": "🇰🇮",
+   "region": "OCEANIA",
+   "countryNames": [
+    "kiribati"
+   ],
+   "cities": [
+    "tarawa"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "xk",
+   "iso": "xk",
+   "name": "Kosovo",
+   "flag": "🇽🇰",
+   "region": "EUROPE",
+   "countryNames": [
+    "kosovo"
+   ],
+   "cities": [
+    "pristina",
+    "prishtina"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "kw",
+   "iso": "kw",
+   "name": "Kuwait",
+   "flag": "🇰🇼",
+   "region": "GCC",
+   "countryNames": [
+    "kuwait"
+   ],
+   "cities": [
+    "kuwait city",
+    "hawalli",
+    "ahmadi"
+   ],
+   "regionCodes": [],
+   "visa": "Employer-sponsored work visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": true
+  },
+  {
+   "id": "kg",
+   "iso": "kg",
+   "name": "Kyrgyzstan",
+   "flag": "🇰🇬",
+   "region": "ASIA",
+   "countryNames": [
+    "kyrgyzstan",
+    "kyrgyz republic"
+   ],
+   "cities": [
+    "bishkek"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "la",
+   "iso": "la",
+   "name": "Laos",
+   "flag": "🇱🇦",
+   "region": "ASIA",
+   "countryNames": [
+    "laos",
+    "lao people's democratic republic",
+    "lao pdr"
+   ],
+   "cities": [
+    "vientiane"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lv",
+   "iso": "lv",
+   "name": "Latvia",
+   "flag": "🇱🇻",
+   "region": "EU",
+   "countryNames": [
+    "latvia",
+    "latvija"
+   ],
+   "cities": [
+    "riga"
+   ],
+   "regionCodes": [],
+   "visa": "EU Blue Card / work permit",
+   "infoUrl": "https://www.pmlp.gov.lv/en",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lb",
+   "iso": "lb",
+   "name": "Lebanon",
+   "flag": "🇱🇧",
+   "region": "MENA",
+   "countryNames": [
+    "lebanon"
+   ],
+   "cities": [
+    "beirut"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ls",
+   "iso": "ls",
+   "name": "Lesotho",
+   "flag": "🇱🇸",
+   "region": "AFRICA",
+   "countryNames": [
+    "lesotho"
+   ],
+   "cities": [
+    "maseru"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lr",
+   "iso": "lr",
+   "name": "Liberia",
+   "flag": "🇱🇷",
+   "region": "AFRICA",
+   "countryNames": [
+    "liberia"
+   ],
+   "cities": [
+    "monrovia"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ly",
+   "iso": "ly",
+   "name": "Libya",
+   "flag": "🇱🇾",
+   "region": "MENA",
+   "countryNames": [
+    "libya"
+   ],
+   "cities": [
+    "benghazi",
+    "misrata"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "li",
+   "iso": "li",
+   "name": "Liechtenstein",
+   "flag": "🇱🇮",
+   "region": "EUROPE",
+   "countryNames": [
+    "liechtenstein"
+   ],
+   "cities": [
+    "vaduz"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lt",
+   "iso": "lt",
+   "name": "Lithuania",
+   "flag": "🇱🇹",
+   "region": "EU",
+   "countryNames": [
+    "lithuania",
+    "lietuva"
+   ],
+   "cities": [
+    "vilnius",
+    "kaunas",
+    "klaipeda"
+   ],
+   "regionCodes": [],
+   "visa": "EU Blue Card / work permit",
+   "infoUrl": "https://www.migracija.lt/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lu",
+   "iso": "lu",
+   "name": "Luxembourg",
+   "flag": "🇱🇺",
+   "region": "EU",
+   "countryNames": [
+    "luxembourg"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "EU Blue Card / salaried worker",
+   "infoUrl": "https://guichet.public.lu/en.html",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mo",
+   "iso": "mo",
+   "name": "Macau",
+   "flag": "🇲🇴",
+   "region": "ASIA",
+   "countryNames": [
+    "macau",
+    "macao"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mg",
+   "iso": "mg",
+   "name": "Madagascar",
+   "flag": "🇲🇬",
+   "region": "AFRICA",
+   "countryNames": [
+    "madagascar"
+   ],
+   "cities": [
+    "antananarivo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mw",
+   "iso": "mw",
+   "name": "Malawi",
+   "flag": "🇲🇼",
+   "region": "AFRICA",
+   "countryNames": [
+    "malawi"
+   ],
+   "cities": [
+    "lilongwe",
+    "blantyre"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "my",
+   "iso": "my",
+   "name": "Malaysia",
+   "flag": "🇲🇾",
+   "region": "ASIA",
+   "countryNames": [
+    "malaysia"
+   ],
+   "cities": [
+    "kuala lumpur",
+    "petaling jaya",
+    "penang",
+    "johor bahru",
+    "cyberjaya",
+    "shah alam",
+    "putrajaya"
+   ],
+   "regionCodes": [],
+   "visa": "Employment Pass",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mv",
+   "iso": "mv",
+   "name": "Maldives",
+   "flag": "🇲🇻",
+   "region": "ASIA",
+   "countryNames": [
+    "maldives"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ml",
+   "iso": "ml",
+   "name": "Mali",
+   "flag": "🇲🇱",
+   "region": "AFRICA",
+   "countryNames": [
+    "mali"
+   ],
+   "cities": [
+    "bamako"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mt",
+   "iso": "mt",
+   "name": "Malta",
+   "flag": "🇲🇹",
+   "region": "EU",
+   "countryNames": [
+    "malta"
+   ],
+   "cities": [
+    "valletta",
+    "sliema",
+    "st julians"
+   ],
+   "regionCodes": [],
+   "visa": "Single permit / Key Employee",
+   "infoUrl": "https://identita.gov.mt/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mh",
+   "iso": "mh",
+   "name": "Marshall Islands",
+   "flag": "🇲🇭",
+   "region": "OCEANIA",
+   "countryNames": [
+    "marshall islands"
+   ],
+   "cities": [
+    "majuro"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mr",
+   "iso": "mr",
+   "name": "Mauritania",
+   "flag": "🇲🇷",
+   "region": "AFRICA",
+   "countryNames": [
+    "mauritania"
+   ],
+   "cities": [
+    "nouakchott"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mu",
+   "iso": "mu",
+   "name": "Mauritius",
+   "flag": "🇲🇺",
+   "region": "AFRICA",
+   "countryNames": [
+    "mauritius"
+   ],
+   "cities": [
+    "port louis",
+    "ebene",
+    "quatre bornes"
+   ],
+   "regionCodes": [],
+   "visa": "Occupation Permit",
+   "infoUrl": "https://edbmauritius.org/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mx",
+   "iso": "mx",
+   "name": "Mexico",
+   "flag": "🇲🇽",
+   "region": "AMERICAS",
+   "countryNames": [
+    "mexico"
+   ],
+   "cities": [
+    "mexico city",
+    "cdmx",
+    "guadalajara",
+    "monterrey",
+    "tijuana",
+    "queretaro",
+    "cancun",
+    "puebla"
+   ],
+   "regionCodes": [],
+   "visa": "Temporary resident (work) visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "fm",
+   "iso": "fm",
+   "name": "Micronesia",
+   "flag": "🇫🇲",
+   "region": "OCEANIA",
+   "countryNames": [
+    "micronesia",
+    "federated states of micronesia"
+   ],
+   "cities": [
+    "palikir"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "md",
+   "iso": "md",
+   "name": "Moldova",
+   "flag": "🇲🇩",
+   "region": "EUROPE",
+   "countryNames": [
+    "moldova"
+   ],
+   "cities": [
+    "chisinau"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mc",
+   "iso": "mc",
+   "name": "Monaco",
+   "flag": "🇲🇨",
+   "region": "EUROPE",
+   "countryNames": [
+    "monaco"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mn",
+   "iso": "mn",
+   "name": "Mongolia",
+   "flag": "🇲🇳",
+   "region": "ASIA",
+   "countryNames": [
+    "mongolia"
+   ],
+   "cities": [
+    "ulaanbaatar",
+    "ulan bator"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "me",
+   "iso": "me",
+   "name": "Montenegro",
+   "flag": "🇲🇪",
+   "region": "EUROPE",
+   "countryNames": [
+    "montenegro"
+   ],
+   "cities": [
+    "podgorica"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ma",
+   "iso": "ma",
+   "name": "Morocco",
+   "flag": "🇲🇦",
+   "region": "MENA",
+   "countryNames": [
+    "morocco",
+    "maroc"
+   ],
+   "cities": [
+    "casablanca",
+    "rabat",
+    "marrakech",
+    "tangier",
+    "fes"
+   ],
+   "regionCodes": [],
+   "visa": "Work contract approval",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mz",
+   "iso": "mz",
+   "name": "Mozambique",
+   "flag": "🇲🇿",
+   "region": "AFRICA",
+   "countryNames": [
+    "mozambique"
+   ],
+   "cities": [
+    "maputo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mm",
+   "iso": "mm",
+   "name": "Myanmar",
+   "flag": "🇲🇲",
+   "region": "ASIA",
+   "countryNames": [
+    "myanmar",
+    "burma"
+   ],
+   "cities": [
+    "yangon",
+    "naypyidaw",
+    "mandalay"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "na",
+   "iso": "na",
+   "name": "Namibia",
+   "flag": "🇳🇦",
+   "region": "AFRICA",
+   "countryNames": [
+    "namibia"
+   ],
+   "cities": [
+    "windhoek"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "nr",
+   "iso": "nr",
+   "name": "Nauru",
+   "flag": "🇳🇷",
+   "region": "OCEANIA",
+   "countryNames": [
+    "nauru"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "np",
+   "iso": "np",
+   "name": "Nepal",
+   "flag": "🇳🇵",
+   "region": "ASIA",
+   "countryNames": [
+    "nepal"
+   ],
+   "cities": [
+    "kathmandu",
+    "pokhara",
+    "lalitpur"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "nl",
+   "iso": "nl",
+   "name": "Netherlands",
+   "flag": "🇳🇱",
+   "region": "EU",
+   "countryNames": [
+    "netherlands",
+    "nederland"
+   ],
+   "cities": [
+    "amsterdam",
+    "rotterdam",
+    "the hague",
+    "den haag",
+    "utrecht",
+    "eindhoven",
+    "randstad",
+    "groningen",
+    "leiden",
+    "delft",
+    "haarlem",
+    "tilburg",
+    "breda",
+    "nijmegen",
+    "arnhem",
+    "almere",
+    "amstelveen",
+    "hoofddorp",
+    "schiphol",
+    "zwolle",
+    "maastricht",
+    "enschede",
+    "apeldoorn",
+    "amersfoort",
+    "den bosch",
+    "s-hertogenbosch",
+    "veldhoven",
+    "hilversum",
+    "zaandam"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "register",
+   "badge": "IND Recognised Sponsor",
+   "possibleBadge": "Possible IND sponsor",
+   "authority": "IND (Immigration and Naturalisation Service)",
+   "meaning": "Recognised by the IND as a sponsor for labour and highly skilled migrants.",
+   "registerUrl": "https://ind.nl/en/public-register-recognised-sponsors/public-register-regular-labour-and-highly-skilled-migrants"
+  },
+  {
+   "id": "nz",
+   "iso": "nz",
+   "name": "New Zealand",
+   "flag": "🇳🇿",
+   "region": "OCEANIA",
+   "countryNames": [
+    "new zealand",
+    "aotearoa"
+   ],
+   "cities": [
+    "auckland",
+    "wellington",
+    "christchurch",
+    "dunedin"
+   ],
+   "regionCodes": [],
+   "visa": "Accredited Employer Work Visa",
+   "infoUrl": "https://www.immigration.govt.nz/",
+   "type": "register",
+   "badge": "INZ accredited employer",
+   "possibleBadge": "Possible INZ accredited",
+   "authority": "Immigration New Zealand",
+   "meaning": "Accredited to hire on the Accredited Employer Work Visa, per the MBIE list as at 25 June 2026 (released under the Official Information Act). Accreditations expire, so check the INZ search for current status.",
+   "registerUrl": "https://fyi.org.nz/request/35092-official-information-act-request-aewv-accredited-employer-list"
+  },
+  {
+   "id": "ni",
+   "iso": "ni",
+   "name": "Nicaragua",
+   "flag": "🇳🇮",
+   "region": "AMERICAS",
+   "countryNames": [
+    "nicaragua"
+   ],
+   "cities": [
+    "managua"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ne",
+   "iso": "ne",
+   "name": "Niger",
+   "flag": "🇳🇪",
+   "region": "AFRICA",
+   "countryNames": [
+    "niger"
+   ],
+   "cities": [
+    "niamey"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ng",
+   "iso": "ng",
+   "name": "Nigeria",
+   "flag": "🇳🇬",
+   "region": "AFRICA",
+   "countryNames": [
+    "nigeria"
+   ],
+   "cities": [
+    "lagos",
+    "abuja",
+    "port harcourt",
+    "ibadan",
+    "kano"
+   ],
+   "regionCodes": [],
+   "visa": "STR visa / work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "kp",
+   "iso": "kp",
+   "name": "North Korea",
+   "flag": "🇰🇵",
+   "region": "ASIA",
+   "countryNames": [
+    "north korea",
+    "democratic people's republic of korea",
+    "dprk"
+   ],
+   "cities": [
+    "pyongyang"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "mk",
+   "iso": "mk",
+   "name": "North Macedonia",
+   "flag": "🇲🇰",
+   "region": "EUROPE",
+   "countryNames": [
+    "north macedonia",
+    "macedonia"
+   ],
+   "cities": [
+    "skopje"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "no",
+   "iso": "no",
+   "name": "Norway",
+   "flag": "🇳🇴",
+   "region": "EUROPE",
+   "countryNames": [
+    "norway",
+    "norge"
+   ],
+   "cities": [
+    "oslo",
+    "bergen",
+    "trondheim",
+    "stavanger"
+   ],
+   "regionCodes": [],
+   "visa": "Skilled worker permit",
+   "infoUrl": "https://www.udi.no/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "om",
+   "iso": "om",
+   "name": "Oman",
+   "flag": "🇴🇲",
+   "region": "GCC",
+   "countryNames": [
+    "oman"
+   ],
+   "cities": [
+    "muscat",
+    "sohar",
+    "salalah"
+   ],
+   "regionCodes": [],
+   "visa": "Employer-sponsored work visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": true
+  },
+  {
+   "id": "pw",
+   "iso": "pw",
+   "name": "Palau",
+   "flag": "🇵🇼",
+   "region": "OCEANIA",
+   "countryNames": [
+    "palau"
+   ],
+   "cities": [
+    "ngerulmud"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ps",
+   "iso": "ps",
+   "name": "Palestine",
+   "flag": "🇵🇸",
+   "region": "MENA",
+   "countryNames": [
+    "palestine",
+    "palestinian territories",
+    "state of palestine"
+   ],
+   "cities": [
+    "ramallah",
+    "gaza",
+    "nablus",
+    "hebron"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "pa",
+   "iso": "pa",
+   "name": "Panama",
+   "flag": "🇵🇦",
+   "region": "AMERICAS",
+   "countryNames": [
+    "panama"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "pg",
+   "iso": "pg",
+   "name": "Papua New Guinea",
+   "flag": "🇵🇬",
+   "region": "OCEANIA",
+   "countryNames": [
+    "papua new guinea",
+    "png"
+   ],
+   "cities": [
+    "port moresby",
+    "lae"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "py",
+   "iso": "py",
+   "name": "Paraguay",
+   "flag": "🇵🇾",
+   "region": "AMERICAS",
+   "countryNames": [
+    "paraguay"
+   ],
+   "cities": [
+    "asuncion"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "pe",
+   "iso": "pe",
+   "name": "Peru",
+   "flag": "🇵🇪",
+   "region": "AMERICAS",
+   "countryNames": [
+    "peru"
+   ],
+   "cities": [
+    "arequipa",
+    "cusco",
+    "trujillo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ph",
+   "iso": "ph",
+   "name": "Philippines",
+   "flag": "🇵🇭",
+   "region": "ASIA",
+   "countryNames": [
+    "philippines"
+   ],
+   "cities": [
+    "manila",
+    "makati",
+    "taguig",
+    "quezon city",
+    "cebu",
+    "pasig",
+    "bonifacio global city"
+   ],
+   "regionCodes": [],
+   "visa": "9(g) visa + work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "pl",
+   "iso": "pl",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "region": "EU",
+   "countryNames": [
+    "poland",
+    "polska"
+   ],
+   "cities": [
+    "warsaw",
+    "warszawa",
+    "krakow",
+    "wroclaw",
+    "gdansk",
+    "poznan",
+    "lodz",
+    "katowice"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit / EU Blue Card",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "pt",
+   "iso": "pt",
+   "name": "Portugal",
+   "flag": "🇵🇹",
+   "region": "EU",
+   "countryNames": [
+    "portugal"
+   ],
+   "cities": [
+    "lisbon",
+    "lisboa",
+    "porto",
+    "braga",
+    "coimbra"
+   ],
+   "regionCodes": [],
+   "visa": "Work visa / Tech Visa",
+   "infoUrl": "https://vistos.mne.gov.pt/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "qa",
+   "iso": "qa",
+   "name": "Qatar",
+   "flag": "🇶🇦",
+   "region": "GCC",
+   "countryNames": [
+    "qatar"
+   ],
+   "cities": [
+    "doha",
+    "lusail",
+    "al wakrah"
+   ],
+   "regionCodes": [],
+   "visa": "Employer-sponsored work visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": true
+  },
+  {
+   "id": "cg",
+   "iso": "cg",
+   "name": "Republic of the Congo",
+   "flag": "🇨🇬",
+   "region": "AFRICA",
+   "countryNames": [
+    "republic of the congo",
+    "congo",
+    "congo brazzaville"
+   ],
+   "cities": [
+    "brazzaville",
+    "pointe-noire"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ro",
+   "iso": "ro",
+   "name": "Romania",
+   "flag": "🇷🇴",
+   "region": "EU",
+   "countryNames": [
+    "romania"
+   ],
+   "cities": [
+    "bucharest",
+    "bucuresti",
+    "cluj-napoca",
+    "cluj",
+    "iasi",
+    "timisoara"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit / EU Blue Card",
+   "infoUrl": "https://igi.mai.gov.ro/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ru",
+   "iso": "ru",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "region": "EUROPE",
+   "countryNames": [
+    "russia",
+    "russian federation"
+   ],
+   "cities": [
+    "moscow",
+    "saint petersburg",
+    "st petersburg",
+    "novosibirsk",
+    "kazan"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "rw",
+   "iso": "rw",
+   "name": "Rwanda",
+   "flag": "🇷🇼",
+   "region": "AFRICA",
+   "countryNames": [
+    "rwanda"
+   ],
+   "cities": [
+    "kigali"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "kn",
+   "iso": "kn",
+   "name": "Saint Kitts and Nevis",
+   "flag": "🇰🇳",
+   "region": "AMERICAS",
+   "countryNames": [
+    "saint kitts and nevis",
+    "st kitts and nevis",
+    "st kitts"
+   ],
+   "cities": [
+    "basseterre"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lc",
+   "iso": "lc",
+   "name": "Saint Lucia",
+   "flag": "🇱🇨",
+   "region": "AMERICAS",
+   "countryNames": [
+    "saint lucia",
+    "st lucia"
+   ],
+   "cities": [
+    "castries"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "vc",
+   "iso": "vc",
+   "name": "Saint Vincent and the Grenadines",
+   "flag": "🇻🇨",
+   "region": "AMERICAS",
+   "countryNames": [
+    "saint vincent and the grenadines",
+    "st vincent and the grenadines",
+    "st vincent"
+   ],
+   "cities": [
+    "kingstown"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ws",
+   "iso": "ws",
+   "name": "Samoa",
+   "flag": "🇼🇸",
+   "region": "OCEANIA",
+   "countryNames": [
+    "samoa"
+   ],
+   "cities": [
+    "apia"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sm",
+   "iso": "sm",
+   "name": "San Marino",
+   "flag": "🇸🇲",
+   "region": "EUROPE",
+   "countryNames": [
+    "san marino"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "st",
+   "iso": "st",
+   "name": "Sao Tome and Principe",
+   "flag": "🇸🇹",
+   "region": "AFRICA",
+   "countryNames": [
+    "sao tome and principe"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sa",
+   "iso": "sa",
+   "name": "Saudi Arabia",
+   "flag": "🇸🇦",
+   "region": "GCC",
+   "countryNames": [
+    "saudi arabia",
+    "ksa",
+    "kingdom of saudi arabia"
+   ],
+   "cities": [
+    "riyadh",
+    "jeddah",
+    "dammam",
+    "khobar",
+    "al khobar",
+    "mecca",
+    "makkah",
+    "medina",
+    "madinah",
+    "neom",
+    "dhahran",
+    "jubail"
+   ],
+   "regionCodes": [],
+   "visa": "Employer-sponsored work visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": true
+  },
+  {
+   "id": "sn",
+   "iso": "sn",
+   "name": "Senegal",
+   "flag": "🇸🇳",
+   "region": "AFRICA",
+   "countryNames": [
+    "senegal"
+   ],
+   "cities": [
+    "dakar"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "rs",
+   "iso": "rs",
+   "name": "Serbia",
+   "flag": "🇷🇸",
+   "region": "EUROPE",
+   "countryNames": [
+    "serbia",
+    "srbija"
+   ],
+   "cities": [
+    "belgrade",
+    "beograd",
+    "novi sad"
+   ],
+   "regionCodes": [],
+   "visa": "Single permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sc",
+   "iso": "sc",
+   "name": "Seychelles",
+   "flag": "🇸🇨",
+   "region": "AFRICA",
+   "countryNames": [
+    "seychelles"
+   ],
+   "cities": [
+    "mahe"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sl",
+   "iso": "sl",
+   "name": "Sierra Leone",
+   "flag": "🇸🇱",
+   "region": "AFRICA",
+   "countryNames": [
+    "sierra leone"
+   ],
+   "cities": [
+    "freetown"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sg",
+   "iso": "sg",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "region": "ASIA",
+   "countryNames": [
+    "singapore"
+   ],
+   "cities": [],
+   "regionCodes": [],
+   "visa": "Employment Pass",
+   "infoUrl": "https://www.mom.gov.sg/passes-and-permits/employment-pass",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sk",
+   "iso": "sk",
+   "name": "Slovakia",
+   "flag": "🇸🇰",
+   "region": "EU",
+   "countryNames": [
+    "slovakia",
+    "slovensko"
+   ],
+   "cities": [
+    "bratislava",
+    "kosice"
+   ],
+   "regionCodes": [],
+   "visa": "Single permit / EU Blue Card",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "si",
+   "iso": "si",
+   "name": "Slovenia",
+   "flag": "🇸🇮",
+   "region": "EU",
+   "countryNames": [
+    "slovenia",
+    "slovenija"
+   ],
+   "cities": [
+    "ljubljana",
+    "maribor"
+   ],
+   "regionCodes": [],
+   "visa": "Single permit / EU Blue Card",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sb",
+   "iso": "sb",
+   "name": "Solomon Islands",
+   "flag": "🇸🇧",
+   "region": "OCEANIA",
+   "countryNames": [
+    "solomon islands"
+   ],
+   "cities": [
+    "honiara"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "so",
+   "iso": "so",
+   "name": "Somalia",
+   "flag": "🇸🇴",
+   "region": "AFRICA",
+   "countryNames": [
+    "somalia"
+   ],
+   "cities": [
+    "mogadishu",
+    "hargeisa"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "za",
+   "iso": "za",
+   "name": "South Africa",
+   "flag": "🇿🇦",
+   "region": "AFRICA",
+   "countryNames": [
+    "south africa"
+   ],
+   "cities": [
+    "johannesburg",
+    "cape town",
+    "durban",
+    "pretoria",
+    "sandton",
+    "centurion",
+    "stellenbosch",
+    "port elizabeth",
+    "gqeberha"
+   ],
+   "regionCodes": [],
+   "visa": "Critical Skills Work Visa",
+   "infoUrl": "https://www.dha.gov.za/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "kr",
+   "iso": "kr",
+   "name": "South Korea",
+   "flag": "🇰🇷",
+   "region": "ASIA",
+   "countryNames": [
+    "south korea",
+    "korea",
+    "republic of korea"
+   ],
+   "cities": [
+    "seoul",
+    "busan",
+    "incheon",
+    "seongnam",
+    "pangyo",
+    "daejeon"
+   ],
+   "regionCodes": [],
+   "visa": "E-7 work visa",
+   "infoUrl": "https://www.hikorea.go.kr/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ss",
+   "iso": "ss",
+   "name": "South Sudan",
+   "flag": "🇸🇸",
+   "region": "AFRICA",
+   "countryNames": [
+    "south sudan"
+   ],
+   "cities": [
+    "juba"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "es",
+   "iso": "es",
+   "name": "Spain",
+   "flag": "🇪🇸",
+   "region": "EU",
+   "countryNames": [
+    "spain",
+    "espana"
+   ],
+   "cities": [
+    "madrid",
+    "barcelona",
+    "seville",
+    "sevilla",
+    "malaga",
+    "bilbao",
+    "zaragoza"
+   ],
+   "regionCodes": [],
+   "visa": "Highly qualified professional visa",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "lk",
+   "iso": "lk",
+   "name": "Sri Lanka",
+   "flag": "🇱🇰",
+   "region": "ASIA",
+   "countryNames": [
+    "sri lanka"
+   ],
+   "cities": [
+    "colombo",
+    "kandy"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sd",
+   "iso": "sd",
+   "name": "Sudan",
+   "flag": "🇸🇩",
+   "region": "AFRICA",
+   "countryNames": [
+    "sudan"
+   ],
+   "cities": [
+    "khartoum"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sr",
+   "iso": "sr",
+   "name": "Suriname",
+   "flag": "🇸🇷",
+   "region": "AMERICAS",
+   "countryNames": [
+    "suriname"
+   ],
+   "cities": [
+    "paramaribo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "se",
+   "iso": "se",
+   "name": "Sweden",
+   "flag": "🇸🇪",
+   "region": "EU",
+   "countryNames": [
+    "sweden",
+    "sverige"
+   ],
+   "cities": [
+    "stockholm",
+    "gothenburg",
+    "goteborg",
+    "malmo",
+    "uppsala",
+    "linkoping",
+    "lund"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit / EU Blue Card",
+   "infoUrl": "https://www.migrationsverket.se/English/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ch",
+   "iso": "ch",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "region": "EUROPE",
+   "countryNames": [
+    "switzerland",
+    "schweiz",
+    "suisse",
+    "svizzera"
+   ],
+   "cities": [
+    "zurich",
+    "geneva",
+    "geneve",
+    "basel",
+    "bern",
+    "lausanne",
+    "zug",
+    "lugano"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit (L / B)",
+   "infoUrl": "https://www.sem.admin.ch/en",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "sy",
+   "iso": "sy",
+   "name": "Syria",
+   "flag": "🇸🇾",
+   "region": "MENA",
+   "countryNames": [
+    "syria"
+   ],
+   "cities": [
+    "damascus",
+    "aleppo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tw",
+   "iso": "tw",
+   "name": "Taiwan",
+   "flag": "🇹🇼",
+   "region": "ASIA",
+   "countryNames": [
+    "taiwan"
+   ],
+   "cities": [
+    "taipei",
+    "new taipei",
+    "taichung",
+    "kaohsiung",
+    "hsinchu",
+    "tainan"
+   ],
+   "regionCodes": [],
+   "visa": "Gold Card / work permit",
+   "infoUrl": "https://goldcard.nat.gov.tw/en/",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tj",
+   "iso": "tj",
+   "name": "Tajikistan",
+   "flag": "🇹🇯",
+   "region": "ASIA",
+   "countryNames": [
+    "tajikistan"
+   ],
+   "cities": [
+    "dushanbe"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tz",
+   "iso": "tz",
+   "name": "Tanzania",
+   "flag": "🇹🇿",
+   "region": "AFRICA",
+   "countryNames": [
+    "tanzania"
+   ],
+   "cities": [
+    "dar es salaam",
+    "dodoma",
+    "arusha",
+    "zanzibar"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "th",
+   "iso": "th",
+   "name": "Thailand",
+   "flag": "🇹🇭",
+   "region": "ASIA",
+   "countryNames": [
+    "thailand"
+   ],
+   "cities": [
+    "bangkok",
+    "chiang mai",
+    "phuket",
+    "pattaya"
+   ],
+   "regionCodes": [],
+   "visa": "Non-B visa + work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tl",
+   "iso": "tl",
+   "name": "Timor-Leste",
+   "flag": "🇹🇱",
+   "region": "ASIA",
+   "countryNames": [
+    "timor-leste",
+    "east timor"
+   ],
+   "cities": [
+    "dili"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tg",
+   "iso": "tg",
+   "name": "Togo",
+   "flag": "🇹🇬",
+   "region": "AFRICA",
+   "countryNames": [
+    "togo"
+   ],
+   "cities": [
+    "lome"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "to",
+   "iso": "to",
+   "name": "Tonga",
+   "flag": "🇹🇴",
+   "region": "OCEANIA",
+   "countryNames": [
+    "tonga"
+   ],
+   "cities": [
+    "nukualofa"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tt",
+   "iso": "tt",
+   "name": "Trinidad and Tobago",
+   "flag": "🇹🇹",
+   "region": "AMERICAS",
+   "countryNames": [
+    "trinidad and tobago",
+    "trinidad"
+   ],
+   "cities": [
+    "port of spain"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tn",
+   "iso": "tn",
+   "name": "Tunisia",
+   "flag": "🇹🇳",
+   "region": "MENA",
+   "countryNames": [
+    "tunisia",
+    "tunisie"
+   ],
+   "cities": [
+    "tunis",
+    "sfax",
+    "sousse"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tr",
+   "iso": "tr",
+   "name": "Turkey",
+   "flag": "🇹🇷",
+   "region": "EUROPE",
+   "countryNames": [
+    "turkey",
+    "turkiye"
+   ],
+   "cities": [
+    "istanbul",
+    "ankara",
+    "izmir",
+    "bursa",
+    "antalya"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tm",
+   "iso": "tm",
+   "name": "Turkmenistan",
+   "flag": "🇹🇲",
+   "region": "ASIA",
+   "countryNames": [
+    "turkmenistan"
+   ],
+   "cities": [
+    "ashgabat"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "tv",
+   "iso": "tv",
+   "name": "Tuvalu",
+   "flag": "🇹🇻",
+   "region": "OCEANIA",
+   "countryNames": [
+    "tuvalu"
+   ],
+   "cities": [
+    "funafuti"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ug",
+   "iso": "ug",
+   "name": "Uganda",
+   "flag": "🇺🇬",
+   "region": "AFRICA",
+   "countryNames": [
+    "uganda"
+   ],
+   "cities": [
+    "kampala",
+    "entebbe"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ua",
+   "iso": "ua",
+   "name": "Ukraine",
+   "flag": "🇺🇦",
+   "region": "EUROPE",
+   "countryNames": [
+    "ukraine"
+   ],
+   "cities": [
+    "kyiv",
+    "kiev",
+    "lviv",
+    "kharkiv",
+    "odesa",
+    "dnipro"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ae",
+   "iso": "ae",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "region": "GCC",
+   "countryNames": [
+    "united arab emirates",
+    "uae",
+    "emirates"
+   ],
+   "cities": [
+    "dubai",
+    "abu dhabi",
+    "sharjah",
+    "ajman",
+    "ras al khaimah",
+    "fujairah",
+    "al ain"
+   ],
+   "regionCodes": [],
+   "visa": "Employer-sponsored work visa",
+   "infoUrl": "https://u.ae/en/information-and-services/visa-and-emirates-id",
+   "type": "info",
+   "gulf": true
+  },
+  {
+   "id": "uk",
+   "iso": "gb",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "region": "EUROPE",
+   "countryNames": [
+    "united kingdom",
+    "england",
+    "scotland",
+    "wales",
+    "northern ireland",
+    "great britain"
+   ],
+   "cities": [
+    "london",
+    "manchester",
+    "birmingham",
+    "edinburgh",
+    "glasgow",
+    "leeds",
+    "bristol",
+    "liverpool",
+    "belfast",
+    "cardiff",
+    "sheffield",
+    "newcastle upon tyne",
+    "nottingham",
+    "reading",
+    "milton keynes",
+    "leicester",
+    "southampton",
+    "brighton",
+    "aberdeen",
+    "coventry"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "register",
+   "badge": "UK Licensed Sponsor",
+   "possibleBadge": "Possible UK sponsor",
+   "authority": "UK Home Office",
+   "meaning": "Holds a Home Office licence to sponsor Skilled Worker and other work visas.",
+   "registerUrl": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+  },
+  {
+   "id": "us",
+   "iso": "us",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "region": "AMERICAS",
+   "countryNames": [
+    "united states",
+    "usa",
+    "united states of america"
+   ],
+   "cities": [
+    "new york",
+    "san francisco",
+    "bay area",
+    "silicon valley",
+    "california",
+    "texas",
+    "los angeles",
+    "chicago",
+    "seattle",
+    "boston"
+   ],
+   "regionCodes": [],
+   "visa": "H-1B / employment visa",
+   "infoUrl": "https://www.uscis.gov/working-in-the-united-states",
+   "type": "register",
+   "badge": "Recent H-1B sponsor",
+   "possibleBadge": "Possible H-1B sponsor",
+   "authority": "USCIS H-1B Employer Data Hub",
+   "meaning": "USCIS approved at least one H-1B petition from this employer in the last two fiscal years. The US has no sponsor licence, so this shows history, not a promise to sponsor.",
+   "registerUrl": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"
+  },
+  {
+   "id": "uy",
+   "iso": "uy",
+   "name": "Uruguay",
+   "flag": "🇺🇾",
+   "region": "AMERICAS",
+   "countryNames": [
+    "uruguay"
+   ],
+   "cities": [
+    "montevideo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "uz",
+   "iso": "uz",
+   "name": "Uzbekistan",
+   "flag": "🇺🇿",
+   "region": "ASIA",
+   "countryNames": [
+    "uzbekistan"
+   ],
+   "cities": [
+    "tashkent",
+    "samarkand"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "vu",
+   "iso": "vu",
+   "name": "Vanuatu",
+   "flag": "🇻🇺",
+   "region": "OCEANIA",
+   "countryNames": [
+    "vanuatu"
+   ],
+   "cities": [
+    "port vila"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ve",
+   "iso": "ve",
+   "name": "Venezuela",
+   "flag": "🇻🇪",
+   "region": "AMERICAS",
+   "countryNames": [
+    "venezuela"
+   ],
+   "cities": [
+    "caracas",
+    "maracaibo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "vn",
+   "iso": "vn",
+   "name": "Vietnam",
+   "flag": "🇻🇳",
+   "region": "ASIA",
+   "countryNames": [
+    "vietnam",
+    "viet nam"
+   ],
+   "cities": [
+    "hanoi",
+    "ha noi",
+    "ho chi minh city",
+    "ho chi minh",
+    "da nang",
+    "saigon"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "ye",
+   "iso": "ye",
+   "name": "Yemen",
+   "flag": "🇾🇪",
+   "region": "MENA",
+   "countryNames": [
+    "yemen"
+   ],
+   "cities": [
+    "sanaa",
+    "aden"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "zm",
+   "iso": "zm",
+   "name": "Zambia",
+   "flag": "🇿🇲",
+   "region": "AFRICA",
+   "countryNames": [
+    "zambia"
+   ],
+   "cities": [
+    "lusaka"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  },
+  {
+   "id": "zw",
+   "iso": "zw",
+   "name": "Zimbabwe",
+   "flag": "🇿🇼",
+   "region": "AFRICA",
+   "countryNames": [
+    "zimbabwe"
+   ],
+   "cities": [
+    "harare",
+    "bulawayo"
+   ],
+   "regionCodes": [],
+   "visa": "Work permit usually needed",
+   "infoUrl": "",
+   "type": "info",
+   "gulf": false
+  }
+ ]
+}

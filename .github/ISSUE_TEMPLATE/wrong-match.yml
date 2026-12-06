@@ -1,0 +1,37 @@
+name: Wrong or missing badge
+description: A company has the wrong badge, or is missing one it should have
+labels: [matching]
+body:
+  - type: input
+    id: linkedin_name
+    attributes:
+      label: Company name as shown on LinkedIn
+      placeholder: ASN Bank
+    validations:
+      required: true
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country list
+      options: [United Kingdom, Netherlands, United States, Canada, Ireland, Denmark, New Zealand]
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong
+      options:
+        - Missing badge (company is on the official list)
+        - Badge shown but company is not on the list
+        - Amber "possible" badge points to the wrong company
+    validations:
+      required: true
+  - type: input
+    id: register_name
+    attributes:
+      label: Name on the official register (if you know it)
+      placeholder: ASN Bank N.V.
+  - type: input
+    id: job_url
+    attributes:
+      label: Example LinkedIn job link (optional)

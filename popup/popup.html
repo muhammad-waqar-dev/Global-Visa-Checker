@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Global Visa Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <h1>Global Visa Checker</h1>
+    <span id="selCount" class="count"></span>
+  </header>
+
+  <p id="notice" class="notice" hidden></p>
+
+  <input id="search" type="search" placeholder="Search countries…" autocomplete="off" aria-label="Search countries">
+
+  <div id="list">
+    <section id="registers">
+      <h2>Company check <small>— government sponsor list</small></h2>
+      <ul></ul>
+    </section>
+    <h2 class="sub">Country info <small>— no public list, shows the work-visa route</small></h2>
+    <div id="regions"></div>
+    <p id="noResults" hidden>No country matches your search.</p>
+  </div>
+
+  <section class="options">
+    <h2>Options</h2>
+    <label class="opt"><input type="checkbox" id="autoDetect">
+      <span><b>Match job location</b><br><small>Check a job only against the country it's in.</small></span></label>
+    <label class="opt"><input type="checkbox" id="showPossible">
+      <span><b>Also show possible matches</b><br><small>Amber badge when the name is close but not exact. Off by default: only green (confirmed) badges.</small></span></label>
+    <label class="opt"><input type="checkbox" id="showInfo">
+      <span><b>Also show country info</b><br><small>Blue badge with the work-visa route, for selected countries that have no sponsor list.</small></span></label>
+    <label class="opt"><input type="checkbox" id="dimOthers">
+      <span><b>Dim other jobs</b><br><small>Fade jobs whose company isn't on a checked list.</small></span></label>
+  </section>
+
+  <footer>
+    <button id="refresh" type="button">Refresh data</button>
+    <span id="msg" role="status"></span>
+    <p class="disclaimer">Being on a register doesn't mean a specific job offers visa sponsorship. Visa routes are a summary: always check the official source and confirm with the employer.</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Global Visa Checker",
+  "version": "0.2.0",
+  "description": "Highlights LinkedIn jobs from government-listed visa sponsors in 7 countries and shows the work-visa route for 180+ more.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Global Visa Checker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage", "unlimitedStorage", "alarms"],
+  "host_permissions": ["https://raw.githubusercontent.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
