@@ -39,6 +39,14 @@
   font-weight: 500;
 }
 
+/* Community report: not official, so dotted border and its own colour. */
+.gvc-community {
+  color: #5b2a86;
+  background: #f5effb;
+  border-color: #c9b2e3;
+  border-style: dotted;
+}
+
 .gvc-dim {
   opacity: 0.45;
   transition: opacity 0.15s;

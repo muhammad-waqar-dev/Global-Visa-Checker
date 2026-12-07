@@ -24,8 +24,12 @@ const DEFAULT_SETTINGS = {
   autoDetect: true,
   showPossible: false,
   showInfo: false,
+  showCommunity: false,
   dimOthers: false,
 };
+
+// Community reports older than this are ignored (see data/community.json).
+const COMMUNITY_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
 let worldPromise = null;
 let aliasesPromise = null;
@@ -43,6 +47,36 @@ function getWorld() {
 
 function getAliases() {
   return (aliasesPromise ??= bundled('aliases.json').catch(() => ({})));
+}
+
+// country id -> Map(normalised name -> entry). Exact names only: no fuzzy matching for reports.
+let communityPromise = null;
+function getCommunity() {
+  communityPromise ??= bundled('community.json').then((file) => {
+    const byCountry = new Map();
+    const now = Date.now();
+    for (const e of file.entries || []) {
+      const t = Date.parse(e.lastChecked || e.reported);
+      if (!t || now - t > COMMUNITY_MAX_AGE_MS) continue; // missing date or expired
+      if (!/^https:\/\//.test(e.evidence || '')) continue;
+      const key = GVC.normalize(e.name);
+      if (!key || !e.country) continue;
+      if (!byCountry.has(e.country)) byCountry.set(e.country, new Map());
+      byCountry.get(e.country).set(key, e);
+    }
+    return byCountry;
+  }).catch(() => new Map());
+  return communityPromise;
+}
+
+function communityNote(e) {
+  const lines = [
+    'Not on an official government list.',
+    `Reported by the community on ${e.reported}${e.lastChecked && e.lastChecked !== e.reported ? `, last checked ${e.lastChecked}` : ''}.`,
+  ];
+  if (e.note) lines.push(e.note);
+  lines.push(`Evidence: ${e.evidence}`, 'Always confirm sponsorship with the employer.');
+  return lines.join('\n');
 }
 
 async function getSettings() {
@@ -200,6 +234,20 @@ async function lookup(items) {
           : `Not an exact match. Closest entry on the ${c.authority} list: "${m.registerName}". Check before relying on this.`) +
           `\n${c.meaning}\nThis doesn't mean this particular job offers sponsorship.`,
       });
+    }
+
+    // Community reports: any selected country (register or not), never on top of an official badge.
+    if (settings.showCommunity) {
+      const community = await getCommunity();
+      const key = GVC.normalize(item.name);
+      const pool = settings.autoDetect && detected
+        ? settings.countries.filter((id) => detected.includes(id))
+        : settings.countries;
+      for (const id of pool) {
+        const e = community.get(id)?.get(key);
+        if (!e || !byId[id] || matches.some((m) => m.country === id && m.status !== 'info')) continue;
+        matches.push({ country: id, flag: byId[id].flag, label: 'Reported sponsor', status: 'community', note: communityNote(e) });
+      }
     }
 
     // Country badge for selected countries without a register, when the job is located there.

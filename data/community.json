@@ -1,0 +1,13 @@
+{
+ "_comment": "Community-reported visa sponsors: companies NOT on an official government list, with public evidence that they sponsor visas. Shown as a purple 'Reported sponsor' badge, off by default. See CONTRIBUTING.md for the rules. Entries are ignored 12 months after lastChecked (or reported).",
+ "_example": {
+  "country": "nl",
+  "name": "Company name exactly as LinkedIn shows it",
+  "evidence": "https://careers.example.com/jobs/123 (public page that says visa sponsorship is offered)",
+  "evidenceType": "job-ad",
+  "reported": "2026-12-07",
+  "lastChecked": "2026-12-07",
+  "note": "Optional short note, e.g. 'Job ad says: visa sponsorship available'"
+ },
+ "entries": []
+}

@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const send = (msg) => chrome.runtime.sendMessage(msg);
-const OPTIONS = ['autoDetect', 'showPossible', 'showInfo', 'dimOthers'];
+const OPTIONS = ['autoDetect', 'showPossible', 'showInfo', 'showCommunity', 'dimOthers'];
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 let state = null;
@@ -52,7 +52,8 @@ function renderNotice() {
     const names = noList.length <= 3 ? noList.map((c) => c.name).join(', ') : `${noList.length} selected countries`;
     text = `${names} ${noList.length === 1 ? "doesn't" : "don't"} publish a list of sponsoring companies, so no green badges can appear. ` +
       `Green badges are available for: ${withList}.` +
-      (state.settings.showInfo ? '' : ' Turn on "Also show country info" to see the work-visa route instead.');
+      (state.settings.showInfo ? '' : ' Turn on "Also show country info" to see the work-visa route instead.') +
+      (state.settings.showCommunity ? '' : ' "Also show community reports" can add user-reported sponsors.');
   } else if (noList.length && !state.settings.showInfo) {
     const one = noList.length === 1;
     const who = noList.length <= 3 ? noList.map((c) => c.name).join(', ') : `${noList.length} of your selected countries`;

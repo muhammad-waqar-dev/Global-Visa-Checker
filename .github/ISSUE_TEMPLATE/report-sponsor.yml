@@ -1,0 +1,53 @@
+name: Report a sponsor
+description: A company sponsors visas but isn't on any official government list
+labels: [community-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports appear as a purple "Reported sponsor" badge for users who turn on "Also show community reports". They are never shown as official.
+        If the company **is** on the official list under a different name, use "Wrong or missing badge" instead.
+        Please don't include personal data: no links to personal LinkedIn profiles, no names of individuals.
+  - type: input
+    id: linkedin_name
+    attributes:
+      label: Company name exactly as shown on LinkedIn
+      placeholder: Example Systems
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country where it sponsors visas
+      placeholder: Netherlands
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public evidence link (https)
+      description: A job ad, careers page or company statement that says visa sponsorship or a work permit is offered.
+      placeholder: https://careers.example.com/jobs/123
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence_type
+    attributes:
+      label: Type of evidence
+      options: [Job ad, Careers page, Company statement, Government source, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: What does the page say? (optional)
+      placeholder: '"We offer visa sponsorship and relocation support."'
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked the company is not already on the official list for this country
+          required: true
+        - label: The evidence is public and contains no personal data
+          required: true

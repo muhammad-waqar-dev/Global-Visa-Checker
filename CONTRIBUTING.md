@@ -5,7 +5,8 @@ Thanks for helping! The most useful contributions are small and need no deep kno
 | You noticed | What to change |
 |---|---|
 | A company is missing its badge, or has the wrong one | Add an alias in `data/aliases.json` |
-| Badges stopped appearing on LinkedIn | Update `SELECTORS` at the top of `src/content.js` |
+| A company sponsors visas but isn't on any official list | Add a report to `data/community.json` |
+| Badges stopped appearing on LinkedIn | Fix job detection in `src/content.js` (see below) |
 | A country's visa-route text is wrong or outdated | Edit its row in `scripts/world.mjs` |
 | A government now publishes a sponsor list | Add a fetch script (see below) |
 
@@ -32,9 +33,48 @@ The right-hand side must be the name **exactly as it appears on the register**. 
 
 Please only add aliases you can verify. An alias makes a badge green, so a wrong one tells job seekers a company sponsors visas when it might not.
 
+### Alias or community report?
+
+- The company **is** on the official register under a different name (LinkedIn says "ING", the IND list says "ING Bank N.V."): add an **alias**. The badge stays green and official.
+- The company is **not** on any official register: add a **community report**. It gets the purple "Reported sponsor" badge, never green.
+
+For example, a Dutch company that only appears on the IND list as a sister entity ("Example Projects B.V." while LinkedIn shows "Example Systems") needs a community report, not an alias, unless you can show both names are the same legal entity.
+
+## Reporting a sponsor
+
+You can [open a "Report a sponsor" issue](../../issues/new/choose) or edit `data/community.json` directly. Each entry:
+
+```json
+{
+  "country": "nl",
+  "name": "Example Systems",
+  "evidence": "https://careers.example.com/jobs/123",
+  "evidenceType": "job-ad",
+  "reported": "2026-12-07",
+  "lastChecked": "2026-12-07",
+  "note": "Job ad says: visa sponsorship available"
+}
+```
+
+| Field | Rule |
+|---|---|
+| `country` | Country id from `data/countries.json` (`nl`, `de`, `ae`, ...) |
+| `name` | Company name **exactly as LinkedIn shows it**. Legal suffixes (B.V., GmbH, Ltd) don't matter; anything else must match exactly |
+| `evidence` | One public `https://` link that says the company sponsors visas or work permits |
+| `evidenceType` | `job-ad`, `careers-page`, `company-statement`, `government` or `other` |
+| `reported` / `lastChecked` | Dates as `YYYY-MM-DD`, not in the future |
+| `note` | Optional, 200 characters or fewer |
+
+Rules:
+
+- **Public, checkable evidence only.** Job ads, careers pages and company statements are good evidence. "A friend got a visa there", screenshots and private messages are not.
+- **No personal data.** Don't link to personal LinkedIn profiles (`linkedin.com/in/...`) or name individuals.
+- Job ads disappear, so prefer a careers page if one exists. Entries expire 12 months after `lastChecked`; re-checking a link and updating the date keeps it alive.
+- `npm test` validates the file and warns if the company is already on the official list (then the report isn't needed) or the entry has expired.
+
 ## Fixing LinkedIn selectors
 
-All LinkedIn-specific code is in the `SELECTORS` object at the top of `src/content.js`. Add the new selector rather than replacing the old one, since LinkedIn often runs several layouts at once. If you can, update the mock page in `tests/content.test.cjs` to match.
+All LinkedIn-specific code is in `src/content.js`. LinkedIn's current layout uses generated class names that change with every release, so jobs are found by page structure: `cardJobs()` for search result cards, `detailJobs()` for the job detail pane, and `legacyJobs()` for the older layout with readable class names. Add support for a new layout rather than removing the old one, since LinkedIn often runs several layouts at once. If you can, add the new markup to `tests/content-2026.test.cjs` (current layout) or `tests/content.test.cjs` (older layout).
 
 ## Editing country info
 

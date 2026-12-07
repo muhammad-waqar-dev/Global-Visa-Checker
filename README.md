@@ -21,6 +21,8 @@ A Chrome extension (Manifest V3) that adds badges to LinkedIn jobs. It covers 19
 
 **Country info (the other 187 countries).** There's no public employer list, so a **blue** badge on jobs located there names the main work-visa route. Examples: 🇩🇪 "EU Blue Card / skilled worker", 🇦🇪 "Employer-sponsored work visa", 🇸🇬 "Employment Pass". It appears only for countries you selected, and only when the job's location is clearly in that country.
 
+**Community reports (opt-in).** A **purple dotted** "Reported sponsor" badge marks companies that are *not* on an official list but that someone reported with public evidence, such as a job ad saying visa sponsorship is offered. It works for any country, is turned on with "Also show community reports", matches exact names only, never replaces an official badge, and stops showing 12 months after the report was last checked. Reports live in `data/community.json`; see [CONTRIBUTING.md](CONTRIBUTING.md#reporting-a-sponsor).
+
 Hover any badge to see what it's based on. See [idea.md](idea.md) for the background and the roadmap.
 
 ## Install (developer mode)
@@ -69,9 +71,10 @@ scripts/world.mjs        THE country table: regions, visa routes, links, locatio
 scripts/build-countries.mjs  world.mjs -> data/countries.json
 scripts/fetch-<id>.mjs   one data builder per register country
 data/aliases.json        LinkedIn brand -> legal register name
+data/community.json      community-reported sponsors (purple badge, opt-in)
 data/<id>.json           one file per country (194). 7 hold sponsor names; the rest are empty
                          ({"entries": []}) until that country publishes a list
-tests/                   matcher, location and content-script (jsdom) tests
+tests/                   matcher, location, community and content-script (jsdom) tests
 ```
 
 ## Editing countries
