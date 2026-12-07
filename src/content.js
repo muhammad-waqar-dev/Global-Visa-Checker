@@ -2,22 +2,34 @@
  * LinkedIn content script: finds company names on job pages, asks the
  * background worker whether they are on a selected register, and adds badges.
  *
- * LinkedIn changes its markup often. When badges stop appearing, update the
- * selectors below first: everything DOM-specific lives here.
+ * LinkedIn's current layout uses generated class names ("juqewa juqjq5...") that
+ * change with every release, so jobs are found by page STRUCTURE instead:
+ *
+ *   cardJobs()    search result cards: title, then company, then location
+ *   detailJobs()  job detail pane: the /company/ link, then "Country · 2 months ago · ..."
+ *   legacyJobs()  older layout and logged-out pages, which still have readable classes
+ *
+ * When badges stop appearing, this file is the place to look.
  */
 (() => {
-  const SELECTORS = {
-    // Element holding the company name (badge is inserted right after it).
+  // ---------- current layout (structure-based) ----------
+
+  // The search results column. A job card inside it is an element with role="button".
+  const RESULTS = '[componentkey="SearchResultsMainContent"], [data-testid="lazy-column"]';
+  const CARD = '[role="button"]';
+
+  // ---------- older layout / logged-out pages (class-based) ----------
+
+  const LEGACY = {
     company: [
-      '.job-details-jobs-unified-top-card__company-name',   // job detail pane (logged in)
+      '.job-details-jobs-unified-top-card__company-name',
       '.jobs-unified-top-card__company-name',
-      '.job-card-container__primary-description',           // search result card (older)
+      '.job-card-container__primary-description',
       '.job-card-container__company-name',
-      '.artdeco-entity-lockup__subtitle',                    // search result card (current)
-      '.base-search-card__subtitle',                         // public / logged-out search
-      '.topcard__org-name-link',                             // public job page
+      '.artdeco-entity-lockup__subtitle',
+      '.base-search-card__subtitle',
+      '.topcard__org-name-link',
     ],
-    // Container that holds one job (card or detail top card).
     container: [
       'li[data-occludable-job-id]',
       '.job-card-container',
@@ -27,7 +39,6 @@
       '.base-search-card',
       '.top-card-layout',
     ],
-    // Location text inside the container.
     location: [
       '.job-details-jobs-unified-top-card__primary-description-container',
       '.job-details-jobs-unified-top-card__tertiary-description-container',
@@ -37,10 +48,9 @@
       '.topcard__flavor--bullet',
     ],
   };
-
-  const COMPANY_SEL = SELECTORS.company.join(',');
-  const CONTAINER_SEL = SELECTORS.container.join(',');
-  const LOCATION_SEL = SELECTORS.location.join(',');
+  const COMPANY_SEL = LEGACY.company.join(',');
+  const CONTAINER_SEL = LEGACY.container.join(',');
+  const LOCATION_SEL = LEGACY.location.join(',');
 
   let seq = 0;
   let settingsVersion = 0;
@@ -53,11 +63,72 @@
     return (el?.innerText || el?.textContent || '').split('\n').map((s) => s.trim()).find(Boolean) || '';
   }
 
-  function locationFor(companyEl, container) {
-    const el = container?.querySelector(LOCATION_SEL);
-    if (!el) return '';
-    // "The Randstad, Netherlands · Reposted 1 week ago · Over 100 people clicked apply" -> first part
-    return firstLine(el).split('·')[0].trim();
+  // "The Randstad, Netherlands · Reposted 1 week ago · Over 100 people clicked apply" -> "The Randstad, Netherlands"
+  const beforeDot = (s) => s.split('·')[0].trim();
+
+  /** @returns {{el: Element, container: Element|null, name: string, loc: string}[]} */
+  function cardJobs() {
+    const jobs = [];
+    for (const card of document.querySelectorAll(`:is(${RESULTS}) ${CARD}`)) {
+      // Title: the visible copy is a span with aria-hidden="true" inside a <p>.
+      const title = card.querySelector('p span[aria-hidden="true"]')?.closest('p');
+      if (!title) continue;
+      // Climb to the title's block: the element that has a following sibling (the company block).
+      let block = title;
+      while (!block.nextElementSibling && block.parentElement && block.parentElement !== card) block = block.parentElement;
+      const companyBlock = block.nextElementSibling;
+      if (!companyBlock || companyBlock.matches('button')) continue;
+      const el = companyBlock.matches('p') ? companyBlock : companyBlock.querySelector('p') || companyBlock;
+      const locBlock = companyBlock.nextElementSibling;
+      jobs.push({ el, container: card, name: firstLine(el), loc: locBlock ? beforeDot(firstLine(locBlock)) : '' });
+    }
+    return jobs;
+  }
+
+  // First line after `link` that reads like "Croatia · 2 months ago · 33 people clicked apply".
+  function locationAfter(link) {
+    let scope = link;
+    for (let depth = 0; depth < 8 && scope.parentElement; depth++) {
+      scope = scope.parentElement;
+      for (const el of scope.querySelectorAll('p, span, div')) {
+        if (el.contains(link) || !(link.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        const line = firstLine(el);
+        if (line.includes('·') && line.length < 200) return beforeDot(line);
+      }
+    }
+    return '';
+  }
+
+  function detailJobs() {
+    // The first named /company/ link outside the results list is the open job's employer.
+    // (Later ones belong to "About the company", "People you can reach out to"...)
+    const link = [...document.querySelectorAll('a[href*="/company/"]')].find((a) =>
+      firstLine(a) && !a.closest(`${RESULTS}, header, nav, .gvc-badges`) && !a.closest(COMPANY_SEL));
+    return link ? [{ el: link, container: null, name: firstLine(link), loc: locationAfter(link) }] : [];
+  }
+
+  function legacyJobs() {
+    const jobs = [];
+    for (const el of document.querySelectorAll(COMPANY_SEL)) {
+      if (el.parentElement?.closest(COMPANY_SEL)) continue; // nested matches: outermost only
+      const container = el.closest(CONTAINER_SEL);
+      // Generic lockup subtitles also appear outside job cards; only handle those inside one.
+      if (el.matches('.artdeco-entity-lockup__subtitle') && !container) continue;
+      const locEl = container?.querySelector(LOCATION_SEL);
+      jobs.push({ el, container, name: firstLine(el), loc: locEl ? beforeDot(firstLine(locEl)) : '' });
+    }
+    return jobs;
+  }
+
+  function collectJobs() {
+    const seen = new Set();
+    const jobs = [];
+    for (const job of [...cardJobs(), ...detailJobs(), ...legacyJobs()]) {
+      if (!job.name || job.el.closest('.gvc-badges') || seen.has(job.el)) continue;
+      seen.add(job.el);
+      jobs.push(job);
+    }
+    return jobs;
   }
 
   function clearBadges(el) {
@@ -92,16 +163,7 @@
     if (!alive || !isJobsPage()) return;
 
     const pending = [];
-    for (const el of document.querySelectorAll(COMPANY_SEL)) {
-      if (el.closest('.gvc-badges')) continue;
-      // Selectors can nest (a subtitle inside a primary-description): badge the outermost only.
-      if (el.parentElement?.closest(COMPANY_SEL)) continue;
-      const container = el.closest(CONTAINER_SEL);
-      // Generic lockup subtitles also appear outside job cards; only handle those inside one.
-      if (el.matches('.artdeco-entity-lockup__subtitle') && !container) continue;
-      const name = firstLine(el);
-      if (!name) continue;
-      const loc = locationFor(el, container);
+    for (const { el, container, name, loc } of collectJobs()) {
       const stamp = `${settingsVersion}|${name}|${loc}`;
       if (el.dataset.gvcStamp === stamp) continue; // LinkedIn reuses nodes, so compare content
       el.dataset.gvcStamp = stamp;

@@ -11,7 +11,7 @@
     "data:uk": "node scripts/fetch-uk.mjs",
     "data:ca": "node scripts/fetch-ca.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "test": "node tests/manifest.test.cjs && node tests/matcher.test.mjs && node tests/location.test.cjs && node tests/content.test.cjs",
+    "test": "node tests/manifest.test.cjs && node tests/matcher.test.mjs && node tests/location.test.cjs && node tests/content.test.cjs && node tests/content-2026.test.cjs",
     "lookup": "node tests/matcher.test.mjs",
     "data:us": "node scripts/fetch-us.mjs",
     "data:ie": "node scripts/fetch-ie.mjs",
