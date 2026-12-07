@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Report a security problem privately
-    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    url: https://github.com/muhammad-waqar-dev/Global-Visa-Checker/security/advisories/new
     about: Please don't open a public issue for security problems. See SECURITY.md.

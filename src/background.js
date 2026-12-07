@@ -10,11 +10,11 @@
  */
 importScripts('lib/normalize.js', 'lib/matcher.js');
 
-// Once the repo is public, point this at its data folder so lists refresh
-// without a store release, e.g.
-//   'https://raw.githubusercontent.com/<user>/<repo>/main/data/'
-// Leave empty to use only the data bundled in the extension.
-const REMOTE_DATA_BASE_URL = '';
+// The repo's data folder, so sponsor lists, aliases and community reports
+// refresh without a store release (the weekly GitHub Action updates them).
+// Only JSON data is downloaded, never code. Set to '' to use only the data
+// bundled in the extension.
+const REMOTE_DATA_BASE_URL = 'https://raw.githubusercontent.com/muhammad-waqar-dev/Global-Visa-Checker/main/data/';
 const REMOTE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 // Default is green badges only: confirmed sponsors in the selected countries.
@@ -45,14 +45,29 @@ function getWorld() {
   return worldPromise;
 }
 
-function getAliases() {
-  return (aliasesPromise ??= bundled('aliases.json').catch(() => ({})));
+const isObject = (d) => !!d && typeof d === 'object' && !Array.isArray(d);
+
+function getAliases(force = false) {
+  if (force) aliasesPromise = null;
+  aliasesPromise ??= (async () => {
+    const local = await bundled('aliases.json').catch(() => ({}));
+    if (!REMOTE_DATA_BASE_URL) return local;
+    return (await remoteJson('aliases.json', isObject, force)) ?? local;
+  })();
+  return aliasesPromise;
+}
+
+async function communityFile(force) {
+  const local = await bundled('community.json');
+  if (!REMOTE_DATA_BASE_URL) return local;
+  return (await remoteJson('community.json', (d) => Array.isArray(d?.entries), force)) ?? local;
 }
 
 // country id -> Map(normalised name -> entry). Exact names only: no fuzzy matching for reports.
 let communityPromise = null;
-function getCommunity() {
-  communityPromise ??= bundled('community.json').then((file) => {
+function getCommunity(force = false) {
+  if (force) communityPromise = null;
+  communityPromise ??= communityFile(force).then((file) => {
     const byCountry = new Map();
     const now = Date.now();
     for (const e of file.entries || []) {
@@ -91,29 +106,35 @@ async function selectedRegisters(settings) {
 
 /* ---------- datasets ---------- */
 
-async function loadDataset(id, force = false) {
-  const local = await bundled(`${id}.json`);
-  if (!REMOTE_DATA_BASE_URL) return local;
-
-  const cacheKey = `data:${id}`;
+// A JSON file from REMOTE_DATA_BASE_URL, downloaded at most once a day and kept
+// in chrome.storage.local. Returns the cached copy if the download fails, or
+// null if there is none, so callers fall back to the bundled file.
+async function remoteJson(file, isValid, force = false) {
+  const cacheKey = `remote:${file}`;
   const cached = (await chrome.storage.local.get(cacheKey))[cacheKey];
-  const fresh = cached && Date.now() - cached.fetchedAt < REMOTE_MAX_AGE_MS;
-  if (cached && fresh && !force) return newest(cached.dataset, local);
-
+  if (cached && !force && Date.now() - cached.fetchedAt < REMOTE_MAX_AGE_MS) return cached.data;
   try {
-    const res = await fetch(`${REMOTE_DATA_BASE_URL}${id}.json`, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    const dataset = await res.json();
-    if (!Array.isArray(dataset.entries)) throw new Error('bad dataset');
-    await chrome.storage.local.set({ [cacheKey]: { fetchedAt: Date.now(), dataset } });
-    return newest(dataset, local);
+    const res = await fetch(REMOTE_DATA_BASE_URL + file, { cache: 'no-cache', credentials: 'omit' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!isValid(data)) throw new Error('unexpected format');
+    await chrome.storage.local.set({ [cacheKey]: { fetchedAt: Date.now(), data } });
+    return data;
   } catch (e) {
-    console.warn(`[GVC] remote ${id} failed, using ${cached ? 'cache' : 'bundled'} data`, e);
-    return cached ? newest(cached.dataset, local) : local;
+    console.warn(`[GVC] remote ${file} failed, using ${cached ? 'cached' : 'bundled'} copy`, e);
+    return cached?.data ?? null;
   }
 }
 
-const newest = (a, b) => (String(a.meta.generatedAt) >= String(b.meta.generatedAt) ? a : b);
+async function loadDataset(id, force = false) {
+  const local = await bundled(`${id}.json`);
+  if (!REMOTE_DATA_BASE_URL) return local;
+  const remote = await remoteJson(`${id}.json`, (d) => Array.isArray(d?.entries) && d.meta?.id === id, force);
+  return remote ? newest(remote, local) : local;
+}
+
+// Prefer whichever copy was generated last (a new store release can be newer than the cache).
+const newest = (a, b) => (String(a.meta?.generatedAt || '') >= String(b.meta?.generatedAt || '') ? a : b);
 
 function getIndex(id, force = false) {
   if (force || !indexes.has(id)) {
@@ -208,14 +229,36 @@ function infoNote(c) {
   return lines.join('\n');
 }
 
-async function lookup(items) {
+// Many cards give only a city or region ("Geleen (Hybrid)") that detectCountries
+// can't place. On a search filtered to one country, nearly every card that IS
+// placeable is in that country, so use it for the cards that say nothing.
+const PAGE_MIN_KNOWN = 3;    // placeable cards needed before guessing
+const PAGE_MIN_SHARE = 0.7;  // share of them that must agree
+const PAGE_MAX_LOCATIONS = 100;
+
+async function pageCountry(locations) {
+  const counts = new Map();
+  let known = 0;
+  for (const loc of (locations || []).slice(0, PAGE_MAX_LOCATIONS)) {
+    const d = await detectCountries(loc);
+    if (!d) continue;           // says nothing: doesn't count either way
+    known++;                    // [] (excluded country) and multi-country results count against
+    if (d.length === 1) counts.set(d[0], (counts.get(d[0]) || 0) + 1);
+  }
+  if (known < PAGE_MIN_KNOWN) return null;
+  const [top] = [...counts].sort((a, b) => b[1] - a[1]);
+  return top && top[1] / known >= PAGE_MIN_SHARE ? top[0] : null;
+}
+
+async function lookup(items, pageLocations) {
   const [settings, world] = await Promise.all([getSettings(), getWorld()]);
   const { byId } = world;
   const registers = await selectedRegisters(settings);
+  const page = settings.autoDetect ? await pageCountry(pageLocations) : null;
 
   const out = [];
   for (const item of items) {
-    const detected = await detectCountries(item.location);
+    const detected = (await detectCountries(item.location)) ?? (page ? [page] : null);
     // Register countries to check this company against.
     const checked = settings.autoDetect && detected ? registers.filter((id) => detected.includes(id)) : registers;
 
@@ -258,7 +301,7 @@ async function lookup(items) {
 
     out.push({ id: item.id, checked, matches });
   }
-  return { settings, results: out };
+  return { settings, pageCountry: page, results: out };
 }
 
 async function status() {
@@ -277,12 +320,13 @@ async function status() {
 
 async function refreshSelected() {
   const settings = await getSettings();
+  await Promise.all([getAliases(true), getCommunity(true)]); // before the indexes, which use the aliases
   await Promise.all((await selectedRegisters(settings)).map((id) => getIndex(id, true)));
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   const handlers = {
-    lookup: () => lookup(msg.items || []),
+    lookup: () => lookup(msg.items || [], msg.pageLocations),
     status: () => status(),
     refresh: async () => { await refreshSelected(); return status(); },
   };

@@ -54,6 +54,7 @@
 
   let seq = 0;
   let settingsVersion = 0;
+  let pageCountry;          // the page's country as the background last judged it
   let timer = null;
   let alive = true;
 
@@ -162,8 +163,9 @@
     timer = null;
     if (!alive || !isJobsPage()) return;
 
+    const jobs = collectJobs();
     const pending = [];
-    for (const { el, container, name, loc } of collectJobs()) {
+    for (const { el, container, name, loc } of jobs) {
       const stamp = `${settingsVersion}|${name}|${loc}`;
       if (el.dataset.gvcStamp === stamp) continue; // LinkedIn reuses nodes, so compare content
       el.dataset.gvcStamp = stamp;
@@ -174,7 +176,12 @@
 
     let resp;
     try {
-      resp = await chrome.runtime.sendMessage({ type: 'lookup', items: pending.map((p) => p.item) });
+      resp = await chrome.runtime.sendMessage({
+        type: 'lookup',
+        items: pending.map((p) => p.item),
+        // Every card's location, so cards that give only a city can use the page's country.
+        pageLocations: jobs.map((j) => j.loc).filter(Boolean),
+      });
     } catch (e) {
       // Extension was reloaded or updated: this old script can no longer talk to it.
       alive = false;
@@ -182,6 +189,10 @@
       return;
     }
     if (!resp || resp.error) { console.warn('[GVC]', resp?.error); return; }
+    // The page's country changed (more cards loaded, or a new search): re-check every card,
+    // since cards that only name a city may now resolve differently.
+    if (pageCountry !== undefined && resp.pageCountry !== pageCountry) { settingsVersion++; schedule(); }
+    pageCountry = resp.pageCountry;
     const byId = new Map(resp.results.map((r) => [r.id, r]));
     for (const p of pending) {
       const r = byId.get(p.item.id);

@@ -64,15 +64,27 @@ const fixture = {
   ],
 };
 
-function boot(settings) {
+// remote: file -> JSON served from REMOTE_DATA_BASE_URL; anything else there fails like being offline.
+function boot(settings, remote = {}) {
+  const store = {};
   const ctx = {
     chrome: {
       runtime: { getURL: (p) => p, onMessage: { addListener() {} }, onInstalled: { addListener() {} } },
-      storage: { sync: { get: async (d) => ({ ...d, ...settings }) }, local: { get: async () => ({}), set: async () => {} } },
+      storage: {
+        sync: { get: async (d) => ({ ...d, ...settings }) },
+        local: { get: async (k) => (k in store ? { [k]: store[k] } : {}), set: async (o) => Object.assign(store, o) },
+      },
       alarms: { onAlarm: { addListener() {} }, create() {} },
     },
-    console,
-    fetch: async (p) => ({ ok: true, json: async () => (p === 'data/community.json' ? fixture : read(p)) }),
+    console: { ...console, warn() {} }, // remote failures are expected here
+    fetch: async (p) => {
+      if (/^https:/.test(p)) {
+        const file = p.split('/').pop();
+        if (!(file in remote)) throw new TypeError('Failed to fetch');
+        return { ok: true, json: async () => remote[file] };
+      }
+      return { ok: true, json: async () => (p === 'data/community.json' ? fixture : read(p)) };
+    },
   };
   ctx.globalThis = ctx;
   ctx.importScripts = (...x) => x.forEach((s) => vm.runInContext(fs.readFileSync(path.join(root, 'src', s), 'utf8'), ctx));
@@ -81,8 +93,8 @@ function boot(settings) {
   return ctx;
 }
 
-const badges = async (settings, name, location) => {
-  const { results } = await boot(settings).lookup([{ id: 1, name, location }]);
+const badges = async (settings, name, location, remote) => {
+  const { results } = await boot(settings, remote).lookup([{ id: 1, name, location }]);
   return results[0].matches.map((m) => `${m.country}:${m.status}`).join(',');
 };
 
@@ -100,6 +112,17 @@ const badges = async (settings, name, location) => {
   check(await badges(on, nlName, 'Amsterdam, Netherlands') === 'nl:confirmed', 'official badge wins, no duplicate community badge');
   check(await badges(on, 'Tiny Startup', 'Utrecht, Netherlands') === 'nl:community', 'works in register countries for companies not on the list');
   check(await badges({ ...on, showInfo: true }, 'Acme Robotics', 'Berlin, Germany') === 'de:community,de:info', 'community badge sits alongside the country info badge');
+
+  // Remote updates from the repo's data/ folder.
+  const remoteReport = { entries: [{ country: 'de', name: 'New Remote GmbH', evidence: 'https://new.example/', evidenceType: 'job-ad', reported: day(-1) }] };
+  check(await badges(on, 'New Remote', 'Berlin, Germany', { 'community.json': remoteReport }) === 'de:community', 'remote community.json is used');
+  check(await badges(on, 'Acme Robotics', 'Berlin, Germany', { 'community.json': remoteReport }) === '', 'remote community.json replaces the bundled one');
+  check(await badges(on, 'Acme Robotics', 'Berlin, Germany', { 'community.json': { nope: 1 } }) === 'de:community', 'malformed remote file is ignored (bundled copy used)');
+  check(await badges(on, 'Acme Robotics', 'Berlin, Germany', {}) === 'de:community', 'offline: bundled copy used');
+  const tinyList = (id, generatedAt) => ({ 'nl.json': { meta: { id, generatedAt }, entries: [['tiny startup', 'Tiny Startup B.V.']] } });
+  check(await badges(on, 'Tiny Startup', 'Utrecht, Netherlands', tinyList('nl', '2999-01-01')) === 'nl:confirmed', 'newer remote sponsor list is used');
+  check(await badges(on, 'Tiny Startup', 'Utrecht, Netherlands', tinyList('nl', '2000-01-01')) === 'nl:community', 'older remote list loses to the bundled one');
+  check(await badges(on, 'Tiny Startup', 'Utrecht, Netherlands', tinyList('uk', '2999-01-01')) === 'nl:community', 'remote list for the wrong country is rejected');
 
   const { results } = await boot(on).lookup([{ id: 1, name: 'Acme Robotics', location: 'Berlin, Germany' }]);
   const m = results[0].matches[0];

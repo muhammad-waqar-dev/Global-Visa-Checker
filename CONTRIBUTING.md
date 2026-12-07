@@ -71,6 +71,7 @@ Rules:
 - **No personal data.** Don't link to personal LinkedIn profiles (`linkedin.com/in/...`) or name individuals.
 - Job ads disappear, so prefer a careers page if one exists. Entries expire 12 months after `lastChecked`; re-checking a link and updating the date keeps it alive.
 - `npm test` validates the file and warns if the company is already on the official list (then the report isn't needed) or the entry has expired.
+- Once merged, a report reaches users within a day (the extension refreshes `data/` from this repo daily), so maintainers open the evidence link before merging.
 
 ## Fixing LinkedIn selectors
 

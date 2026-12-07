@@ -21,6 +21,8 @@ A Chrome extension (Manifest V3) that adds badges to LinkedIn jobs. It covers 19
 
 **Country info (the other 187 countries).** There's no public employer list, so a **blue** badge on jobs located there names the main work-visa route. Examples: 🇩🇪 "EU Blue Card / skilled worker", 🇦🇪 "Employer-sponsored work visa", 🇸🇬 "Employment Pass". It appears only for countries you selected, and only when the job's location is clearly in that country.
 
+**Job location.** With "Match job location" on (the default), a job is checked only against the country it's in. Many cards name only a city ("Geleen (Hybrid)"); for those, the extension uses the country of most other jobs on the page, if at least 3 of them can be placed and 70% agree, which is the case on a search filtered to one country. A card's own location always wins.
+
 **Community reports (opt-in).** A **purple dotted** "Reported sponsor" badge marks companies that are *not* on an official list but that someone reported with public evidence, such as a job ad saying visa sponsorship is offered. It works for any country, is turned on with "Also show community reports", matches exact names only, never replaces an official badge, and stops showing 12 months after the report was last checked. Reports live in `data/community.json`; see [CONTRIBUTING.md](CONTRIBUTING.md#reporting-a-sponsor).
 
 Hover any badge to see what it's based on. See [idea.md](idea.md) for the background and the roadmap.
@@ -56,7 +58,19 @@ If you change `src/lib/normalize.js`, rebuild the data: the stored keys come fro
 
 ### Automatic updates
 
-`.github/workflows/update-data.yml` rebuilds the data every Monday and commits it. To make installed extensions pick that up without a store release, set `REMOTE_DATA_BASE_URL` in [src/background.js](src/background.js) to the repo's raw `data/` URL. The extension then downloads the lists at most once a day and falls back to the bundled copy.
+`.github/workflows/update-data.yml` rebuilds the data every Monday and commits it. Installed extensions pick that up without a store release: `REMOTE_DATA_BASE_URL` in [src/background.js](src/background.js) points at this repo's raw `data/` folder, and the extension downloads the selected countries' lists, `aliases.json` and `community.json` at most once a day. It only ever downloads JSON data, never code. If a download fails or a file looks wrong, it keeps using its cached or bundled copy.
+
+Because of this, **anything merged into `data/` on `main` reaches users within a day**. Review data pull requests with that in mind.
+
+New countries and changes to `countries.json` (visa routes, location keywords) still need a store release.
+
+## Publish to the Chrome Web Store
+
+```sh
+npm run package     # runs the tests, then builds dist/global-visa-checker-<version>.zip
+```
+
+The zip holds only `manifest.json`, `src/`, `popup/`, `icons/` and `data/`. Bump `version` in both `manifest.json` and `package.json` first; the script refuses to build if they differ. Listing text, permission justifications and privacy answers are in [STORE-LISTING.md](STORE-LISTING.md); the privacy policy is [PRIVACY.md](PRIVACY.md).
 
 ## Layout
 
@@ -74,7 +88,7 @@ data/aliases.json        LinkedIn brand -> legal register name
 data/community.json      community-reported sponsors (purple badge, opt-in)
 data/<id>.json           one file per country (194). 7 hold sponsor names; the rest are empty
                          ({"entries": []}) until that country publishes a list
-tests/                   matcher, location, community and content-script (jsdom) tests
+tests/                   matcher, location, page country, community and content-script (jsdom) tests
 ```
 
 ## Editing countries
@@ -84,8 +98,8 @@ tests/                   matcher, location, community and content-script (jsdom)
 
 ## Privacy and limits
 
-- Everything runs locally. Nothing read from LinkedIn is sent anywhere. The only network request is the optional remote data download.
-- LinkedIn changes its markup often. If badges disappear, update `SELECTORS` in `src/content.js`.
+- Everything runs locally. Nothing read from LinkedIn is sent anywhere. The only network request is the daily data download from this repo, which sends nothing about you or the page. See [PRIVACY.md](PRIVACY.md).
+- LinkedIn changes its markup often. If badges disappear, the job detection in `src/content.js` needs updating.
 - Being on a list doesn't mean a specific job offers sponsorship. The US, Canada and Ireland lists show past sponsorship, not a licence.
 - Visa-route badges are short summaries for orientation. Rules change, so always check the official source.
 - Windows doesn't draw flag emoji, so on Windows the flags show as two letters (e.g. "DE"). On macOS, Linux and ChromeOS they show as flags.

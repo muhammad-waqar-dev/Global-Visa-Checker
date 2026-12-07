@@ -3,7 +3,7 @@
 ## What the extension does with your data
 
 - It reads company names and job locations on linkedin.com job pages, in your browser.
-- It matches them against lists bundled with the extension (or, if remote updates are enabled, lists downloaded from this repository).
+- It matches them against lists bundled with the extension, refreshed at most once a day from this repository's `data/` folder (JSON data only, never code).
 - It **never sends anything from LinkedIn anywhere**: no servers, no analytics, no tracking.
 - Your settings (selected countries, options) are stored in Chrome's own sync storage.
 

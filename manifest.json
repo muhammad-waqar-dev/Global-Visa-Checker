@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Global Visa Checker",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Highlights LinkedIn jobs from government-listed visa sponsors in 7 countries and shows the work-visa route for 180+ more.",
   "icons": {
     "16": "icons/icon16.png",
