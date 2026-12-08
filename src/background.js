@@ -34,6 +34,7 @@ const COMMUNITY_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 let worldPromise = null;
 let aliasesPromise = null;
 const indexes = new Map(); // id -> Promise<index>
+const loadedInfo = new Map(); // id -> {count, generatedAt, source} of the list behind a built index
 
 const bundled = (file) => fetch(chrome.runtime.getURL(`data/${file}`)).then((r) => r.json());
 
@@ -126,20 +127,66 @@ async function remoteJson(file, isValid, force = false) {
   }
 }
 
-async function loadDataset(id, force = false) {
-  const local = await bundled(`${id}.json`);
-  if (!REMOTE_DATA_BASE_URL) return local;
-  const remote = await remoteJson(`${id}.json`, (d) => Array.isArray(d?.entries) && d.meta?.id === id, force);
-  return remote ? newest(remote, local) : local;
+// Sponsor lists are large (the UK one is 6 MB), so only ONE copy is ever read: the
+// downloaded one if it's newer than the bundled one, else the bundled one. The bundled
+// date comes from countries.json and the downloaded one's from a small separate
+// record, so deciding doesn't load either list.
+const bundledAt = async (id) => String((await getWorld()).byId[id]?.data?.generatedAt || '');
+const newerThan = (info, at) => !!info && String(info.generatedAt || '') > at;
+
+// Downloads data/<id>.json at most once a day (or when forced). Returns the stored
+// copy when it's newer than the bundled list, otherwise null.
+async function remoteDataset(id, force = false) {
+  const file = `${id}.json`, infoKey = `remote-info:${file}`, dataKey = `remote:${file}`;
+  const at = await bundledAt(id);
+  const info = (await chrome.storage.local.get(infoKey))[infoKey];
+  const stored = async () => (newerThan(info, at) ? (await chrome.storage.local.get(dataKey))[dataKey] ?? null : null);
+  if (info && !force && Date.now() - info.fetchedAt < REMOTE_MAX_AGE_MS) return stored();
+  try {
+    const res = await fetch(REMOTE_DATA_BASE_URL + file, { cache: 'no-cache', credentials: 'omit' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ds = await res.json();
+    if (!Array.isArray(ds?.entries) || ds.meta?.id !== id) throw new Error('unexpected format');
+    const fresh = { fetchedAt: Date.now(), generatedAt: ds.meta.generatedAt, count: ds.entries.length, source: ds.meta.source };
+    if (newerThan(fresh, at)) {
+      await chrome.storage.local.set({ [infoKey]: fresh, [dataKey]: ds });
+      return ds;
+    }
+    await chrome.storage.local.set({ [infoKey]: fresh }); // bundled list is current: don't keep a copy
+    await chrome.storage.local.remove(dataKey);
+    return null;
+  } catch (e) {
+    console.warn(`[GVC] remote ${file} failed, using the ${newerThan(info, at) ? 'stored' : 'bundled'} copy`, e);
+    return stored();
+  }
 }
 
-// Prefer whichever copy was generated last (a new store release can be newer than the cache).
-const newest = (a, b) => (String(a.meta?.generatedAt || '') >= String(b.meta?.generatedAt || '') ? a : b);
+async function loadDataset(id, force = false) {
+  const remote = REMOTE_DATA_BASE_URL ? await remoteDataset(id, force) : null;
+  return remote ?? bundled(`${id}.json`);
+}
 
+// Count, date and source of the list a lookup would use, without loading it.
+async function datasetInfo(id) {
+  if (loadedInfo.has(id)) return loadedInfo.get(id);
+  const { byId } = await getWorld();
+  if (REMOTE_DATA_BASE_URL) {
+    const key = `remote-info:${id}.json`;
+    const info = (await chrome.storage.local.get(key))[key];
+    if (newerThan(info, await bundledAt(id))) return { count: info.count, generatedAt: info.generatedAt, source: info.source };
+  }
+  return byId[id]?.data || { count: 0 };
+}
+
+// Built on first use only: a country's list is loaded when a job could be in it.
 function getIndex(id, force = false) {
   if (force || !indexes.has(id)) {
     const p = Promise.all([loadDataset(id, force), getAliases()])
-      .then(([ds, aliases]) => GVC.buildIndex(ds, aliases[id]));
+      .then(([ds, aliases]) => {
+        const idx = GVC.buildIndex(ds, aliases[id]);
+        loadedInfo.set(id, { count: idx.keys.length, generatedAt: ds.meta?.generatedAt, source: ds.meta?.source });
+        return idx;
+      });
     p.catch(() => indexes.delete(id));
     indexes.set(id, p);
   }
@@ -307,21 +354,19 @@ async function lookup(items, pageLocations) {
 async function status() {
   const [settings, world] = await Promise.all([getSettings(), getWorld()]);
   const datasets = {};
-  for (const id of await selectedRegisters(settings)) { // don't parse big lists nobody asked for
-    try {
-      const idx = await getIndex(id);
-      datasets[id] = { count: idx.keys.length, generatedAt: idx.meta.generatedAt, source: idx.meta.source };
-    } catch (e) {
-      datasets[id] = { error: String(e) };
-    }
-  }
+  for (const id of await selectedRegisters(settings)) datasets[id] = await datasetInfo(id); // no list is loaded
   return { settings, regions: world.regions, countries: world.countries, datasets, remote: !!REMOTE_DATA_BASE_URL };
 }
 
 async function refreshSelected() {
   const settings = await getSettings();
-  await Promise.all([getAliases(true), getCommunity(true)]); // before the indexes, which use the aliases
-  await Promise.all((await selectedRegisters(settings)).map((id) => getIndex(id, true)));
+  await Promise.all([getAliases(true), getCommunity(true)]);
+  // Download only; indexes are rebuilt the next time a page needs them.
+  await Promise.all((await selectedRegisters(settings)).map(async (id) => {
+    if (REMOTE_DATA_BASE_URL) await remoteDataset(id, true);
+    indexes.delete(id);
+    loadedInfo.delete(id);
+  }));
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {

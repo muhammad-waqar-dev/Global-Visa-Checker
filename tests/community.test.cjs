@@ -72,7 +72,7 @@ function boot(settings, remote = {}) {
       runtime: { getURL: (p) => p, onMessage: { addListener() {} }, onInstalled: { addListener() {} } },
       storage: {
         sync: { get: async (d) => ({ ...d, ...settings }) },
-        local: { get: async (k) => (k in store ? { [k]: store[k] } : {}), set: async (o) => Object.assign(store, o) },
+        local: { get: async (k) => (k in store ? { [k]: store[k] } : {}), set: async (o) => Object.assign(store, o), remove: async (k) => { delete store[k]; } },
       },
       alarms: { onAlarm: { addListener() {} }, create() {} },
     },

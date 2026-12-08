@@ -14,7 +14,7 @@ const chrome = {
   storage: { sync: { get: async (d) => ({ ...d, ...store }) }, local: { get: async () => ({}) }, onChanged: { addListener() {} } },
   alarms: { onAlarm: { addListener() {} } },
 };
-const bg = { chrome, console, fetch: async (p) => ({ json: async () => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')) }) };
+const bg = { chrome, console: { ...console, warn() {} }, fetch: async (p) => ({ json: async () => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8')) }) };
 bg.globalThis = bg;
 bg.importScripts = (...f) => f.forEach((x) => vm.runInContext(fs.readFileSync(path.join(root, 'src', x), 'utf8'), bg));
 vm.createContext(bg);
@@ -53,7 +53,7 @@ const html = `<!DOCTYPE html><body>
  </div>
 </main></body>`;
 
-const dom = new JSDOM(html, { url: 'https://www.linkedin.com/jobs/search-results/?currentJobId=1', runScripts: 'outside-only' });
+const dom = new JSDOM(html, { url: 'https://www.linkedin.com/jobs/search-results/?currentJobId=1', runScripts: 'outside-only', pretendToBeVisual: true });
 dom.window.chrome = chrome;
 dom.window.eval(fs.readFileSync(path.join(root, 'src/content.js'), 'utf8'));
 const doc = dom.window.document;

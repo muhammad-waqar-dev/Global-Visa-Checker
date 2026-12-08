@@ -8,7 +8,7 @@ function boot(settings) {
   const ctx = {
     chrome: {
       runtime: { getURL: (p) => p, onMessage: { addListener: (fn) => { ctx.listener = fn; } }, onInstalled: { addListener() {} } },
-      storage: { sync: { get: async (d) => ({ ...d, ...settings }) }, local: { get: async () => ({}), set: async () => {} } },
+      storage: { sync: { get: async (d) => ({ ...d, ...settings }) }, local: { get: async () => ({}), set: async () => {}, remove: async () => {} } },
       alarms: { onAlarm: { addListener() {} }, create() {} },
     },
     console: { ...console, warn() {} },
@@ -85,7 +85,7 @@ async function contentFlow() {
     <div><p>${company}</p></div><p>${loc}</p></div></div></div></div></div>`;
   const dom = new JSDOM(`<!DOCTYPE html><body><main><div data-testid="lazy-column" componentkey="SearchResultsMainContent">
     ${card('Front End Developer', 'Envalior', 'Geleen (Hybrid)')}</div></main></body>`,
-    { url: 'https://www.linkedin.com/jobs/search-results/', runScripts: 'outside-only' });
+    { url: 'https://www.linkedin.com/jobs/search-results/', runScripts: 'outside-only', pretendToBeVisual: true });
   dom.window.chrome = chrome;
   dom.window.eval(fs.readFileSync(path.join(root, 'src/content.js'), 'utf8'));
   const doc = dom.window.document;

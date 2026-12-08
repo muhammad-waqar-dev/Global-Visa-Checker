@@ -4,7 +4,20 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-export const { normalize } = require('../../src/lib/normalize.js');
+export const { normalize, looseKey } = require('../../src/lib/normalize.js');
+
+// [looseKey, entryIndex] for names whose loose key differs from the key ("monzo bank" ->
+// "monzo"), first one wins. Precomputed so the extension doesn't run looseKey over every
+// name each time it starts. `entries` must be sorted and unique (see writeDataset).
+export function looseEntries(entries) {
+  const seen = new Set();
+  const out = [];
+  entries.forEach(([key], i) => {
+    const l = looseKey(key);
+    if (l && l !== key && !seen.has(l)) { seen.add(l); out.push([l, i]); }
+  });
+  return out;
+}
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const DATA_DIR = path.join(ROOT, 'data');
@@ -71,7 +84,7 @@ export async function writeDataset(id, meta, names) {
     }
   }
   const entries = Array.from(map.entries()).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  const out = { meta: { id, ...meta, generatedAt: new Date().toISOString(), count: entries.length }, entries };
+  const out = { meta: { id, ...meta, generatedAt: new Date().toISOString(), count: entries.length }, entries, loose: looseEntries(entries) };
   await mkdir(DATA_DIR, { recursive: true });
   const file = path.join(DATA_DIR, `${id}.json`);
   await writeFile(file, JSON.stringify(out));

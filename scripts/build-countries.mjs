@@ -9,9 +9,13 @@ import { COUNTRIES, REGIONS, REGISTERS, REGION_CODES, EXCLUDED_NAMES } from './w
 
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const list = (s) => (s ? s.split('|').map(fold).filter(Boolean) : []);
-const datasetSize = (id) => {
+// Size, date and source of data/<id>.json. Stored in countries.json so the extension can
+// show them (and pick between bundled and downloaded lists) without loading the list.
+const datasetInfo = (id) => {
   const file = path.join(DATA_DIR, `${id}.json`);
-  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).entries?.length || 0 : 0;
+  if (!existsSync(file)) return { count: 0 };
+  const ds = JSON.parse(readFileSync(file, 'utf8'));
+  return { count: ds.entries?.length || 0, generatedAt: ds.meta?.generatedAt || null, source: ds.meta?.source || null };
 };
 const flagOf = (iso) => String.fromCodePoint(...[...iso.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 
@@ -52,7 +56,8 @@ export function build() {
     if (EXCLUDED_NAMES.includes(fold(name))) throw new Error(`${id}: ${name} is excluded`);
     const iso = id === 'uk' ? 'gb' : id;
     const reg = REGISTERS[id];
-    const hasData = datasetSize(id) > 0; // an empty file (no public list yet) does not count
+    const data = datasetInfo(id);
+    const hasData = data.count > 0; // an empty file (no public list yet) does not count
     const base = {
       id, iso, name, flag: flagOf(iso), region,
       countryNames: [fold(name), ...list(aliases)],
@@ -61,7 +66,7 @@ export function build() {
       visa: visa || 'Work permit usually needed',
       infoUrl: url || '',
     };
-    if (reg && hasData) return { ...base, type: 'register', ...reg };
+    if (reg && hasData) return { ...base, type: 'register', ...reg, data };
     if (reg && !hasData) console.warn(`[countries] ${id}: register configured but data/${id}.json missing or empty -> info only`);
     return { ...base, type: 'info', gulf: region === 'GCC' };
   });

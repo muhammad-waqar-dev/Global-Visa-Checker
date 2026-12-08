@@ -3,7 +3,8 @@
  * Used by the background service worker and by scripts/test-matcher.mjs.
  *
  * Dataset format (data/<id>.json):
- *   { meta: {...}, entries: [[normalisedKey, displayName], ...] }
+ *   { meta: {...}, entries: [[normalisedKey, displayName], ...], loose: [[looseKey, entryIndex], ...] }
+ * entries are sorted by key and unique; loose is optional (computed here when missing).
  */
 (function (root) {
   const N = (typeof module !== 'undefined' && module.exports) ? require('./normalize.js') : root.GVC;
@@ -21,15 +22,44 @@
     .split(' '));
   const isGeneric = (key) => key.split(' ').every((t) => GENERIC.has(t) || t.length < 3);
 
-  function buildIndex(dataset, aliases) {
-    const map = new Map();
-    const loose = new Map();
-    for (const [key, display] of dataset.entries) {
-      if (!map.has(key)) map.set(key, display);
-      const l = N.looseKey(key);
-      if (l && !loose.has(l)) loose.set(l, display);
+  // Data files are written sorted by key with no duplicates (scripts/lib/common.mjs),
+  // so the index can be built without re-sorting. Anything else is sorted here first.
+  function sortedEntries(entries) {
+    for (let i = 1; i < entries.length; i++) {
+      if (!(entries[i - 1][0] < entries[i][0])) {
+        const seen = new Map();
+        for (const e of entries) if (!seen.has(e[0])) seen.set(e[0], e);
+        return { entries: [...seen.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1)), resorted: true };
+      }
     }
-    const keys = Array.from(map.keys()).sort();
+    return { entries, resorted: false };
+  }
+
+  function buildIndex(dataset, aliases) {
+    const { entries, resorted } = sortedEntries(dataset.entries);
+    const keys = entries.map((e) => e[0]);
+    const names = entries.map((e) => e[1]);
+    // Exact lookup by binary search over the sorted keys: building a Map of 100k+
+    // names costs more at start-up than all the lookups a page needs.
+    const find = (k) => { const i = lowerBound(keys, k); return keys[i] === k ? i : -1; };
+    const map = {
+      has: (k) => find(k) >= 0,
+      get: (k) => { const i = find(k); return i >= 0 ? names[i] : undefined; },
+    };
+
+    // Loose keys that differ from the key itself ("monzo bank" -> "monzo"). A key that is
+    // its own loose key is found through `map`, and always wins: it sorts before any
+    // "<key> <suffix>". Data files carry these precomputed as [looseKey, entryIndex];
+    // older files (or a re-sorted one, whose indexes no longer line up) are computed here.
+    const loose = new Map();
+    if (Array.isArray(dataset.loose) && !resorted) {
+      for (const [l, i] of dataset.loose) if (entries[i] && !loose.has(l)) loose.set(l, entries[i][1]);
+    } else {
+      for (const [key, display] of entries) {
+        const l = N.looseKey(key);
+        if (l && l !== key && !loose.has(l)) loose.set(l, display);
+      }
+    }
     const aliasMap = new Map();
     for (const [brand, legal] of Object.entries(aliases || {})) {
       const target = N.normalize(legal);
@@ -68,7 +98,8 @@
     if (isGeneric(key)) return null;
 
     const lk = N.looseKey(key);
-    if (index.loose.has(lk)) return { status: 'possible', registerName: index.loose.get(lk), via: 'loose' };
+    const looseName = index.map.get(lk) ?? index.loose.get(lk);
+    if (looseName) return { status: 'possible', registerName: looseName, via: 'loose' };
 
     // Register name starts with the LinkedIn name: "asml" -> "asml netherlands".
     // Skipped when many names share the prefix: that means a generic word ("global", "data").

@@ -52,7 +52,7 @@ On a network that inspects TLS traffic (a company proxy), Node may fail with `un
 NODE_OPTIONS=--use-system-ca npm run data
 ```
 
-If you change `src/lib/normalize.js`, rebuild the data: the stored keys come from the normaliser.
+If you change `src/lib/normalize.js`, rebuild the data: the stored keys come from the normaliser. `npm run data` does this; `npm run reindex` recomputes the precomputed lookup keys from the names already in `data/` without downloading anything.
 
 **New Zealand is manual.** INZ only offers a one-employer-at-a-time search behind bot protection. The full list comes from an Official Information Act release that MBIE published on fyi.org.nz. When a newer release appears, update `SOURCE` in `scripts/fetch-nz.mjs` (or set `NZ_XLSX_URL`).
 

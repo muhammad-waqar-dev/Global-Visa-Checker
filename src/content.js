@@ -52,6 +52,10 @@
   const CONTAINER_SEL = LEGACY.container.join(',');
   const LOCATION_SEL = LEGACY.location.join(',');
 
+  const MAX_TEXT = 2000;      // longer text is a container, not a name or a location line
+  const LOCATION_WALK = 400;  // elements to look through after the detail pane's company link
+  const SCAN_DELAY = 500;     // ms after the page stops changing before scanning
+
   let seq = 0;
   let settingsVersion = 0;
   let pageCountry;          // the page's country as the background last judged it
@@ -60,8 +64,28 @@
 
   const isJobsPage = () => /^\/(jobs|comm\/jobs)\b/.test(location.pathname);
 
+  // The first visible line of `el`, from textContent rather than innerText: innerText makes
+  // the browser lay out the page first, and a scan reads dozens of elements while LinkedIn
+  // is busy changing the page. textContent has no line breaks between blocks
+  // ("<p>Geleen</p><p>Be an early applicant</p>" reads "GeleenBe an..."), so step into
+  // the first block child that has text, unless text comes before it.
+  const BLOCK = /^(P|DIV|LI|UL|OL|SECTION|ARTICLE|HEADER|H[1-6])$/;
   function firstLine(el) {
-    return (el?.innerText || el?.textContent || '').split('\n').map((s) => s.trim()).find(Boolean) || '';
+    let node = el;
+    for (let depth = 0; node && depth < 20; depth++) {
+      let next = null;
+      for (const c of node.childNodes) {
+        if (c.nodeType === Node.TEXT_NODE) { if (c.data.trim()) break; continue; }
+        if (c.nodeType !== Node.ELEMENT_NODE || !c.textContent.trim()) continue;
+        if (BLOCK.test(c.tagName)) next = c;
+        break;
+      }
+      if (!next) break;
+      node = next;
+    }
+    const text = node?.textContent || '';
+    if (text.length > MAX_TEXT) return '';
+    return text.split('\n').map((s) => s.replace(/\s+/g, ' ').trim()).find(Boolean) || '';
   }
 
   // "The Randstad, Netherlands · Reposted 1 week ago · Over 100 people clicked apply" -> "The Randstad, Netherlands"
@@ -86,16 +110,23 @@
     return jobs;
   }
 
-  // First line after `link` that reads like "Croatia · 2 months ago · 33 people clicked apply".
+  // First short element after `link` that reads like "Croatia · 2 months ago · 33 people
+  // clicked apply". One forward walk in document order (nearest first), limited to the
+  // link's surroundings and to LOCATION_WALK elements, so the cost doesn't grow with the page.
   function locationAfter(link) {
     let scope = link;
-    for (let depth = 0; depth < 8 && scope.parentElement; depth++) {
+    for (let depth = 0; depth < 8 && scope.parentElement && !scope.parentElement.matches('main, body'); depth++) {
       scope = scope.parentElement;
-      for (const el of scope.querySelectorAll('p, span, div')) {
-        if (el.contains(link) || !(link.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
-        const line = firstLine(el);
-        if (line.includes('·') && line.length < 200) return beforeDot(line);
-      }
+    }
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_ELEMENT);
+    walker.currentNode = link;
+    let el = walker.nextNode();
+    for (let n = 0; el && n < LOCATION_WALK; n++, el = walker.nextNode()) {
+      if (link.contains(el) || !/^(P|SPAN|DIV)$/.test(el.tagName) || el.childElementCount > 8) continue;
+      const text = el.textContent;
+      if (text.length >= 200 || !text.includes('·')) continue;
+      const line = firstLine(el);
+      if (line.includes('·')) return beforeDot(line);
     }
     return '';
   }
@@ -203,7 +234,13 @@
     }
   }
 
-  const schedule = () => { if (!timer) timer = setTimeout(scan, 400); };
+  // Scan once the page has been quiet for a moment, in idle time, and never in a hidden tab.
+  const idle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 1000 }) : fn());
+  const schedule = () => {
+    if (timer || document.hidden || !isJobsPage()) return;
+    timer = setTimeout(() => idle(scan), SCAN_DELAY);
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
 
   // Our own badge insertions/removals must not trigger another scan (that would loop).
   const isOwn = (m) => {
@@ -213,6 +250,7 @@
   };
 
   const observer = new MutationObserver((mutations) => {
+    if (timer || document.hidden || !isJobsPage()) return; // cheap checks first: this fires constantly
     if (mutations.every(isOwn)) return;
     schedule();
   });

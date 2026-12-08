@@ -663,7 +663,12 @@
    "possibleBadge": "Possible LMIA employer",
    "authority": "Employment and Social Development Canada (TFWP)",
    "meaning": "Received at least one positive Labour Market Impact Assessment in the last four published quarters. This is not a standing accreditation.",
-   "registerUrl": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97"
+   "registerUrl": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97",
+   "data": {
+    "count": 26497,
+    "generatedAt": "2026-12-07T17:42:24.157Z",
+    "source": "TFWP positive LMIA employers list (2025Q3 to 2026Q2)"
+   }
   },
   {
    "id": "cf",
@@ -961,7 +966,12 @@
    "possibleBadge": "Possibly SIRI certified",
    "authority": "SIRI (Danish Agency for International Recruitment and Integration)",
    "meaning": "Certified for the Fast-track scheme, which speeds up work permits. Companies that are not certified can still hire through the Pay Limit or Positive List schemes.",
-   "registerUrl": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies"
+   "registerUrl": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/SIRI/Certified-companies",
+   "data": {
+    "count": 989,
+    "generatedAt": "2026-12-07T17:43:51.978Z",
+    "source": "SIRI list of companies certified under the Fast-track scheme"
+   }
   },
   {
    "id": "dj",
@@ -1638,7 +1648,12 @@
    "possibleBadge": "Possible Irish permit employer",
    "authority": "Department of Enterprise (DETE)",
    "meaning": "Was issued at least one Irish employment permit for a worker this year or last year. Ireland has no sponsor licence register.",
-   "registerUrl": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/"
+   "registerUrl": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/statistics/",
+   "data": {
+    "count": 13371,
+    "generatedAt": "2026-12-07T17:43:49.498Z",
+    "source": "DETE employment permits issued to companies (2025 to 2026, current year to date)"
+   }
   },
   {
    "id": "it",
@@ -2480,7 +2495,12 @@
    "possibleBadge": "Possible IND sponsor",
    "authority": "IND (Immigration and Naturalisation Service)",
    "meaning": "Recognised by the IND as a sponsor for labour and highly skilled migrants.",
-   "registerUrl": "https://ind.nl/en/public-register-recognised-sponsors/public-register-regular-labour-and-highly-skilled-migrants"
+   "registerUrl": "https://ind.nl/en/public-register-recognised-sponsors/public-register-regular-labour-and-highly-skilled-migrants",
+   "data": {
+    "count": 13099,
+    "generatedAt": "2026-12-07T17:42:18.511Z",
+    "source": "IND Public Register of Recognised Sponsors (regular labour and highly skilled migrants)"
+   }
   },
   {
    "id": "nz",
@@ -2506,7 +2526,12 @@
    "possibleBadge": "Possible INZ accredited",
    "authority": "Immigration New Zealand",
    "meaning": "Accredited to hire on the Accredited Employer Work Visa, per the MBIE list as at 25 June 2026 (released under the Official Information Act). Accreditations expire, so check the INZ search for current status.",
-   "registerUrl": "https://fyi.org.nz/request/35092-official-information-act-request-aewv-accredited-employer-list"
+   "registerUrl": "https://fyi.org.nz/request/35092-official-information-act-request-aewv-accredited-employer-list",
+   "data": {
+    "count": 43975,
+    "generatedAt": "2026-12-07T17:43:55.089Z",
+    "source": "MBIE/INZ list of AEWV accredited employers, released under the OIA (as at 2026-06-25)"
+   }
   },
   {
    "id": "ni",
@@ -3817,7 +3842,12 @@
    "possibleBadge": "Possible UK sponsor",
    "authority": "UK Home Office",
    "meaning": "Holds a Home Office licence to sponsor Skilled Worker and other work visas.",
-   "registerUrl": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
+   "registerUrl": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers",
+   "data": {
+    "count": 132398,
+    "generatedAt": "2026-12-07T17:42:19.938Z",
+    "source": "Home Office Register of licensed sponsors: workers"
+   }
   },
   {
    "id": "us",
@@ -3850,7 +3880,12 @@
    "possibleBadge": "Possible H-1B sponsor",
    "authority": "USCIS H-1B Employer Data Hub",
    "meaning": "USCIS approved at least one H-1B petition from this employer in the last two fiscal years. The US has no sponsor licence, so this shows history, not a promise to sponsor.",
-   "registerUrl": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"
+   "registerUrl": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+   "data": {
+    "count": 84722,
+    "generatedAt": "2026-12-07T17:43:46.558Z",
+    "source": "USCIS H-1B Employer Data Hub, employers with at least one approved H-1B petition (FY2025 to FY2026)"
+   }
   },
   {
    "id": "uy",

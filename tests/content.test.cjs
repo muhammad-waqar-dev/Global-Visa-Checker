@@ -8,7 +8,7 @@ const chrome={runtime:{getURL:p=>p,onMessage:{addListener:f=>listener=f},onInsta
  storage:{sync:{get:async d=>({...d,...store}),set:async o=>{Object.assign(store,o);changeListeners.forEach(f=>f(o,'sync'))}},local:{get:async()=>({}),set:async()=>{}},
    onChanged:{addListener:f=>changeListeners.push(f)}},
  alarms:{create(){},onAlarm:{addListener(){}}}};
-const bg={chrome,console,fetch:async p=>({json:async()=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'))})};
+const bg={chrome,console:{...console,warn(){}},fetch:async p=>({json:async()=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'))})};
 bg.globalThis=bg; bg.importScripts=(...f)=>f.forEach(x=>vm.runInContext(fs.readFileSync(path.join(root,'src',x),'utf8'),bg));
 vm.createContext(bg); vm.runInContext(fs.readFileSync(path.join(root,'src/background.js'),'utf8'),bg);
 // ---- mock LinkedIn page ----
@@ -22,7 +22,7 @@ const html=`<!DOCTYPE html><body><ul class="jobs-list">${[card(1,'ASN Bank','The
  <div class="job-details-jobs-unified-top-card"><div class="job-details-jobs-unified-top-card__company-name"><a href="#">ASN Bank</a></div>
  <div class="job-details-jobs-unified-top-card__primary-description-container"><span>The Randstad, Netherlands · Reposted 1 week ago · Over 100 people clicked apply</span></div></div>
  <div class="feed"><div class="artdeco-entity-lockup__subtitle">ASN Bank</div></div></body>`;
-const dom=new JSDOM(html,{url:'https://www.linkedin.com/jobs/search/?keywords=java',runScripts:'outside-only'});
+const dom=new JSDOM(html,{url:'https://www.linkedin.com/jobs/search/?keywords=java',runScripts:'outside-only',pretendToBeVisual:true});
 dom.window.chrome=chrome; dom.window.eval(fs.readFileSync(path.join(root,'src/content.js'),'utf8'));
 const doc=dom.window.document;
 const badges=sel=>[...doc.querySelectorAll(sel)].map(e=>e.closest('[data-occludable-job-id]')?.dataset.occludableJobId+': '+[...e.parentElement.querySelectorAll('.gvc-badge')].map(b=>b.textContent+' ('+b.className.split(' ')[1]+')').join(', '));
