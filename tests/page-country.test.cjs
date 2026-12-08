@@ -102,5 +102,6 @@ async function contentFlow() {
     card('Developer', 'Adyen', 'Utrecht, Netherlands') + card('Tester', 'ASML', 'Eindhoven, North Brabant, Netherlands'));
   await wait(1800);
   check(badgesOf('Envalior') === 'confirmed', `page: after Dutch cards load, the stray UK badge goes (${badgesOf('Envalior')})`);
-  dom.window.close();
+  // No dom.window.close(): the content script may still have a pending observer
+  // callback, which would then throw on the closed window. process.exit follows.
 }
